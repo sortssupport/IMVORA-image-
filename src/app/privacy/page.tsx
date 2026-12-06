@@ -1,0 +1,60 @@
+import type { Metadata } from "next";
+import { ShieldCheck } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description:
+    "IMVORA Privacy Policy: 100% browser-side image processing with zero server uploads or permanent storage.",
+};
+
+export default function PrivacyPage() {
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 space-y-6">
+      <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 px-3.5 py-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+        <ShieldCheck className="h-4 w-4" />
+        Zero-Upload Guarantee
+      </div>
+
+      <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+        Privacy Policy
+      </h1>
+
+      <div className="space-y-5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-zinc-400">
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 mb-2">
+            1. No Image Uploads or Server Storage
+          </h2>
+          <p>
+            All image processing operations on IMVORA—including compression, resizing,
+            cropping, format conversion, Base64 encoding, background removal, watermarking, and
+            passport photo framing—execute strictly inside your web browser. Your images are never
+            transmitted to, stored on, or inspected by any remote server.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 mb-2">
+            2. No Accounts or Personal Data Collection
+          </h2>
+          <p>
+            IMVORA does not require user registration, login credentials, or email
+            addresses. We do not maintain a user database or store personal profiles.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 mb-2">
+            3. Local Browser Preferences
+          </h2>
+          <p>
+            We only use your browser&apos;s <code className="font-mono text-xs">localStorage</code>{" "}
+            to remember your light or dark theme preference (<code className="font-mono text-xs">sorts-theme</code>).
+            Uploaded images are held solely in temporary in-memory object URLs and are released
+            automatically when you clear them or close the tab.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}
+
