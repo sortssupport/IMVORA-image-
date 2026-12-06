@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, ShieldCheck } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const POPULAR_LINKS = [
   { href: "/image-compressor", label: "Image Compressor" },
@@ -48,11 +48,6 @@ export function Footer() {
               Fast, private image tools that run directly in your browser. Compress, convert, crop,
               and clean photos with zero server uploads.
             </p>
-
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-white dark:bg-[#0D122B] px-3.5 py-1.5 text-xs font-medium text-slate-700 dark:text-[#12D9F5]">
-              <ShieldCheck className="h-4 w-4 text-[#12D9F5]" />
-              100% Browser-Side • Private by Design
-            </div>
           </div>
 
           {/* Popular Tools */}
