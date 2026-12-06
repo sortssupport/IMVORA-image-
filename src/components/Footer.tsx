@@ -107,11 +107,11 @@ export function Footer() {
             </ul>
 
             <a
-              href="mailto:support@imvora.tools"
+              href="mailto:sortssupport@gmail.com"
               className="mt-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] dark:text-[#12D9F5] hover:underline"
             >
               <Mail className="h-3.5 w-3.5" />
-              support@imvora.tools
+              sortssupport@gmail.com
             </a>
           </div>
         </div>

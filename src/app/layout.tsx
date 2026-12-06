@@ -3,10 +3,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ImageProvider } from "@/context/ImageContext";
+import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AdSlot } from "@/components/ads/AdSlot";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
+import { IssueReportWidget } from "@/components/shared/IssueReportWidget";
+import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from "@/lib/ads-config";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -59,16 +61,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ImageProvider>
             <AnalyticsTracker />
             <Header />
-            <div className="px-4 sm:px-6 lg:px-8">
-              <AdSlot placement="header" />
-            </div>
             <main className="flex-1">{children}</main>
-            <div className="px-4 sm:px-6 lg:px-8">
-              <AdSlot placement="footer" />
-            </div>
+            <IssueReportWidget />
             <Footer />
           </ImageProvider>
         </ThemeProvider>
+        {ADSENSE_ENABLED && ADSENSE_CLIENT_ID && (
+          <Script
+            id="google-adsense"
+            async
+            strategy="afterInteractive"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </body>
     </html>
   );

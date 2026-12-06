@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, MessageSquare } from "lucide-react";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -27,10 +28,10 @@ export default function ContactPage() {
             For general inquiries and feedback:
           </p>
           <a
-            href="mailto:support@imvora.tools"
+            href="mailto:sortssupport@gmail.com"
             className="mt-3 inline-block text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
           >
-            support@imvora.tools
+            sortssupport@gmail.com
           </a>
         </div>
 
@@ -44,6 +45,8 @@ export default function ContactPage() {
           </p>
         </div>
       </div>
+
+      <AdSlot slotKey="CONTACT_PAGE" />
     </div>
   );
 }

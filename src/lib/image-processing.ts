@@ -131,7 +131,84 @@ export function readFileAsDataUrl(file: File): Promise<string> {
   });
 }
 
-export type CompressibleMime = "image/jpeg" | "image/png" | "image/webp" | "image/avif";
+import {
+  runAdaptiveTargetCompression,
+  type CompressibleMime,
+} from "@/lib/adaptive-compressor";
+import type {
+  CompressorWorkerRequest,
+  CompressorWorkerResponse,
+} from "@/workers/compressor.worker";
+
+export type { CompressibleMime };
+
+function tryCompressInWorker(req: Omit<CompressorWorkerRequest, "id">): Promise<{
+  blob: Blob;
+  width: number;
+  height: number;
+  originalWidth: number;
+  originalHeight: number;
+  usedMime: CompressibleMime;
+  targetReached: boolean;
+}> {
+  return new Promise((resolve, reject) => {
+    if (
+      typeof Worker === "undefined" ||
+      typeof OffscreenCanvas === "undefined" ||
+      typeof createImageBitmap === "undefined"
+    ) {
+      reject(new Error("Worker compression unavailable"));
+      return;
+    }
+
+    let worker: Worker;
+    try {
+      worker = new Worker(new URL("../workers/compressor.worker.ts", import.meta.url));
+    } catch (err) {
+      reject(err instanceof Error ? err : new Error("Failed to spawn compressor worker"));
+      return;
+    }
+
+    const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    const cleanup = () => {
+      worker.terminate();
+    };
+
+    worker.onmessage = (event: MessageEvent<CompressorWorkerResponse>) => {
+      const res = event.data;
+      if (res.id !== id) return;
+      cleanup();
+      if (
+        res.ok &&
+        res.blob &&
+        res.width &&
+        res.height &&
+        res.originalWidth &&
+        res.originalHeight &&
+        res.usedMime
+      ) {
+        resolve({
+          blob: res.blob,
+          width: res.width,
+          height: res.height,
+          originalWidth: res.originalWidth,
+          originalHeight: res.originalHeight,
+          usedMime: res.usedMime,
+          targetReached: Boolean(res.targetReached),
+        });
+      } else {
+        reject(new Error(res.error || "Worker compression failed"));
+      }
+    };
+
+    worker.onerror = (err) => {
+      cleanup();
+      reject(new Error(err.message || "Worker execution error"));
+    };
+
+    worker.postMessage({ ...req, id });
+  });
+}
 
 export async function compressImageWithBitmap(
   file: File,
@@ -240,64 +317,94 @@ export async function compressToTargetSize(
   usedMime: CompressibleMime;
   targetReached: boolean;
 }> {
-  // PNG is lossless via Canvas toBlob; if user wants a target size, use WebP (preserves transparency) or JPEG
-  let effectiveMime: CompressibleMime = targetMime;
-  if (targetMime === "image/png") {
-    effectiveMime = options?.preserveTransparency !== false ? "image/webp" : "image/jpeg";
+  try {
+    return await tryCompressInWorker({
+      file,
+      mode: "target",
+      targetMime,
+      quality: 0.9,
+      targetBytes,
+      maxWidth: options?.maxWidth,
+      preserveTransparency: options?.preserveTransparency,
+    });
+  } catch {
+    // Fallback to single-decode main-thread HTMLCanvasElement adaptive compression
   }
 
-  let low = 0.08;
-  let high = 0.95;
-  let bestUnderTarget: {
-    blob: Blob;
-    width: number;
-    height: number;
-    originalWidth: number;
-    originalHeight: number;
-  } | null = null;
-  let smallestOverall: {
-    blob: Blob;
-    width: number;
-    height: number;
-    originalWidth: number;
-    originalHeight: number;
-  } | null = null;
+  let bitmap: ImageBitmap | null = null;
+  let fallbackImg: LoadedImage | null = null;
 
-  // Binary search over quality (8 iterations -> ~0.3% precision)
-  for (let i = 0; i < 8; i++) {
-    const mid = (low + high) / 2;
-    const res = await compressImageWithBitmap(file, effectiveMime, {
-      quality: mid,
+  try {
+    let srcWidth = 0;
+    let srcHeight = 0;
+
+    if (typeof createImageBitmap === "function") {
+      try {
+        bitmap = await createImageBitmap(file);
+        srcWidth = bitmap.width;
+        srcHeight = bitmap.height;
+      } catch {
+        bitmap = null;
+      }
+    }
+
+    if (!bitmap) {
+      fallbackImg = await loadImageFromFile(file);
+      srcWidth = fallbackImg.width;
+      srcHeight = fallbackImg.height;
+    }
+
+    const canvas = document.createElement("canvas");
+    const result = await runAdaptiveTargetCompression({
+      originalWidth: srcWidth,
+      originalHeight: srcHeight,
+      targetMime,
+      targetBytes,
       maxWidth: options?.maxWidth,
+      preserveTransparency: options?.preserveTransparency,
+      encode: async (outW, outH, mime, quality) => {
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext("2d", { alpha: mime !== "image/jpeg" });
+        if (!ctx) throw new Error("Canvas 2D context is unavailable");
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+
+        if (mime === "image/jpeg") {
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, outW, outH);
+        } else {
+          ctx.clearRect(0, 0, outW, outH);
+        }
+
+        if (bitmap) {
+          ctx.drawImage(bitmap, 0, 0, outW, outH);
+        } else if (fallbackImg) {
+          ctx.drawImage(fallbackImg.img, 0, 0, outW, outH);
+        }
+
+        return canvasToBlob(canvas, mime, quality);
+      },
     });
 
-    if (!smallestOverall || res.blob.size < smallestOverall.blob.size) {
-      smallestOverall = res;
-    }
-
-    if (res.blob.size <= targetBytes) {
-      bestUnderTarget = res;
-      low = mid; // try higher quality while staying under target
-    } else {
-      high = mid; // need lower quality
-    }
-  }
-
-  if (bestUnderTarget) {
     return {
-      ...bestUnderTarget,
-      usedMime: effectiveMime,
-      targetReached: true,
+      blob: result.blob,
+      width: result.width,
+      height: result.height,
+      originalWidth: result.originalWidth,
+      originalHeight: result.originalHeight,
+      usedMime: result.usedMime,
+      targetReached: result.targetReached,
     };
+  } finally {
+    if (bitmap) {
+      bitmap.close();
+    }
+    if (fallbackImg) {
+      URL.revokeObjectURL(fallbackImg.objectUrl);
+    }
   }
-
-  // Target could not be reached even at minimum acceptable quality
-  const fallback = smallestOverall!;
-  return {
-    ...fallback,
-    usedMime: effectiveMime,
-    targetReached: fallback.blob.size <= targetBytes,
-  };
 }
 
 export const MAX_RESIZE_DIMENSION = 10000;

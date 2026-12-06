@@ -39,6 +39,8 @@ export function DashboardHome() {
 
   return (
     <div className="w-full">
+      <AdSlot slotKey="HOME_HEADER" format="horizontal" />
+
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-[var(--border)] bg-slate-50/70 dark:bg-[#03051C]">
         <WaveDotsBackground />
@@ -138,9 +140,7 @@ export function DashboardHome() {
         </div>
       </section>
 
-      <div className="px-4 sm:px-6 lg:px-8">
-        <AdSlot placement="below-hero" />
-      </div>
+      <AdSlot slotKey="HOME_HERO_BELOW" />
 
       {/* Search, Categories & Popular Tools */}
       <section id="all-tools" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -214,11 +214,24 @@ export function DashboardHome() {
 
         {/* Tool Grid */}
         {filteredTools.length > 0 ? (
-          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredTools.map((tool) => (
-              <ToolCard key={tool.slug} tool={tool} />
-            ))}
-          </div>
+          <>
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {filteredTools.slice(0, 6).map((tool) => (
+                <ToolCard key={tool.slug} tool={tool} />
+              ))}
+            </div>
+
+            {filteredTools.length > 6 && (
+              <>
+                <AdSlot slotKey="HOME_TOOLS_BETWEEN" />
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {filteredTools.slice(6).map((tool) => (
+                    <ToolCard key={tool.slug} tool={tool} />
+                  ))}
+                </div>
+              </>
+            )}
+          </>
         ) : (
           <div className="mt-10 rounded-2xl border border-dashed border-slate-300 dark:border-zinc-800 p-10 text-center">
             <p className="text-base font-semibold text-slate-900 dark:text-zinc-100">
@@ -241,9 +254,9 @@ export function DashboardHome() {
         )}
       </section>
 
-      <div className="px-4 sm:px-6 lg:px-8">
-        <AdSlot placement="between-tools" />
-      </div>
+      <AdSlot slotKey="HOME_CONTENT_MIDDLE" />
+      <AdSlot slotKey="ALL_TOOLS_BOTTOM" />
+      <AdSlot slotKey="HOME_FOOTER" format="horizontal" />
     </div>
   );
 }

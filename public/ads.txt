@@ -1,0 +1,5 @@
+# IMVORA — ads.txt
+# Replace the placeholder line below with your authorized publisher record once approved by your advertising provider.
+# Example for Google AdSense:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+

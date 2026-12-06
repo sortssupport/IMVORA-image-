@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cpu, Lock, Zap } from "lucide-react";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata: Metadata = {
   title: "About",
@@ -64,6 +65,8 @@ export default function AboutPage() {
           Explore All Tools
         </Link>
       </div>
+
+      <AdSlot slotKey="ABOUT_PAGE" />
     </div>
   );
 }

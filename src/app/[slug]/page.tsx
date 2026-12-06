@@ -3,11 +3,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { TOOLS, getToolBySlug } from "@/lib/tools";
+import { TOOLS, getToolBySlug, type ToolSlug } from "@/lib/tools";
+import type { GoogleAdSlotKey } from "@/lib/ads-config";
 import { ToolIcon } from "@/components/ToolIcon";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { AdSlot } from "@/components/ads/AdSlot";
+
+const TOOL_AD_SLOTS: Record<ToolSlug, { top: GoogleAdSlotKey; afterResult?: GoogleAdSlotKey }> = {
+  "image-compressor": { top: "COMPRESSOR_TOP", afterResult: "COMPRESSOR_AFTER_RESULT" },
+  "image-resizer": { top: "RESIZER_TOP", afterResult: "RESIZER_AFTER_RESULT" },
+  "image-cropper": { top: "CROPPER_TOP", afterResult: "CROPPER_AFTER_RESULT" },
+  "jpg-to-png": { top: "JPG_TO_PNG_TOP" },
+  "png-to-jpg": { top: "PNG_TO_JPG_TOP" },
+  "webp-converter": { top: "WEBP_CONVERTER_TOP" },
+  "avif-converter": { top: "AVIF_CONVERTER_TOP" },
+  "image-to-base64": { top: "BASE64_TOP", afterResult: "BASE64_AFTER_RESULT" },
+  "background-remover": { top: "BACKGROUND_REMOVER_TOP", afterResult: "BACKGROUND_REMOVER_AFTER_RESULT" },
+  "image-watermark": { top: "IMAGE_WATERMARK_TOP", afterResult: "IMAGE_WATERMARK_AFTER_RESULT" },
+  "watermark-remover": { top: "WATERMARK_REMOVER_TOP", afterResult: "WATERMARK_REMOVER_AFTER_RESULT" },
+  "passport-photo-maker": { top: "PASSPORT_MAKER_TOP", afterResult: "PASSPORT_MAKER_AFTER_RESULT" },
+};
 
 export function generateStaticParams() {
   return TOOLS.map((tool) => ({ slug: tool.slug }));
@@ -122,16 +138,14 @@ async function ToolPageContent({
         </div>
       </div>
 
-      {/* Main Workspace + Optional Desktop Sidebar Ad */}
-      <div className="flex flex-col lg:flex-row gap-8 items-start">
-        <div className="w-full flex-1 min-w-0">
-          <ToolWorkspace slug={tool.slug} />
-          <AdSlot placement="below-results" />
-        </div>
+      <AdSlot slotKey={TOOL_AD_SLOTS[tool.slug].top} format="horizontal" />
 
-        <aside className="hidden lg:block w-72 shrink-0 space-y-6">
-          <AdSlot placement="sidebar" />
-        </aside>
+      {/* Main Workspace */}
+      <div className="w-full min-w-0">
+        <ToolWorkspace slug={tool.slug} />
+        {TOOL_AD_SLOTS[tool.slug].afterResult && (
+          <AdSlot slotKey={TOOL_AD_SLOTS[tool.slug].afterResult!} />
+        )}
       </div>
 
       {/* Related & Internal Links */}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -53,7 +54,22 @@ export default function PrivacyPage() {
             automatically when you clear them or close the tab.
           </p>
         </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-zinc-100 mb-2">
+            4. Advertising &amp; Third-Party Cookies
+          </h2>
+          <p>
+            IMVORA is designed to remain free to use. If third-party advertising networks (such as
+            Google AdSense or other supported providers) are enabled in the future, those partners
+            may use cookies or similar technologies to serve and measure advertisements, subject to
+            your cookie consent choice. Advertising scripts never have access to your uploaded
+            images, filenames, or local canvas processing.
+          </p>
+        </section>
       </div>
+
+      <AdSlot slotKey="PRIVACY_PAGE" />
     </div>
   );
 }

@@ -4,12 +4,17 @@ export type AnalyticsEventName =
   | "tool_use"
   | "process_success"
   | "process_error"
-  | "download";
+  | "download"
+  | "ad_slot_visible"
+  | "ad_slot_loaded"
+  | "ad_slot_error";
 
 export interface AnalyticsPayload {
   event: AnalyticsEventName;
   path?: string;
   tool?: string;
+  slotId?: string;
+  provider?: string;
   count?: number;
   format?: string;
   errorType?: string;
