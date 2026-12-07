@@ -8,7 +8,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { IssueReportWidget } from "@/components/shared/IssueReportWidget";
-import { InfolinksScript } from "@/components/ads/InfolinksScript";
 import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from "@/lib/ads-config";
 
 const geistSans = Geist({
@@ -60,13 +59,6 @@ export const metadata: Metadata = {
         },
       }
     : {}),
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/imvora-icon.png", type: "image/png" },
-    ],
-    apple: "/apple-icon.png",
-  },
   robots: {
     index: true,
     follow: true,
@@ -122,7 +114,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             crossOrigin="anonymous"
           />
         )}
-        <InfolinksScript />
       </body>
     </html>
   );
