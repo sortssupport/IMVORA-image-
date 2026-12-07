@@ -5,13 +5,13 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, Lock } from "lucide-react";
 import { TOOLS, getToolBySlug, type ToolSlug } from "@/lib/tools";
 import { TOOL_SEO_CONTENT } from "@/lib/tool-seo";
-import type { GoogleAdSlotKey } from "@/lib/ads-config";
+import type { AdSlotKey } from "@/lib/ads-config";
 import { ToolIcon } from "@/components/ToolIcon";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { AdSlot } from "@/components/ads/AdSlot";
 
-const TOOL_AD_SLOTS: Record<ToolSlug, { top: GoogleAdSlotKey; afterResult?: GoogleAdSlotKey }> = {
+const TOOL_AD_SLOTS: Record<ToolSlug, { top: AdSlotKey; afterResult?: AdSlotKey }> = {
   "image-compressor": { top: "COMPRESSOR_TOP", afterResult: "COMPRESSOR_AFTER_RESULT" },
   "image-resizer": { top: "RESIZER_TOP", afterResult: "RESIZER_AFTER_RESULT" },
   "image-cropper": { top: "CROPPER_TOP", afterResult: "CROPPER_AFTER_RESULT" },
