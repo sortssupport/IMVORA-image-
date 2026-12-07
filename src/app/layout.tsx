@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { IssueReportWidget } from "@/components/shared/IssueReportWidget";
+import { InfolinksScript } from "@/components/ads/InfolinksScript";
 import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from "@/lib/ads-config";
 
 const geistSans = Geist({
@@ -121,6 +122,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             crossOrigin="anonymous"
           />
         )}
+        <InfolinksScript />
       </body>
     </html>
   );

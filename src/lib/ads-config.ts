@@ -7,6 +7,14 @@
 export const ADSENSE_ENABLED = true;
 export const OTHER_ADS_ENABLED = false;
 
+/** Global Infolinks publisher configuration (placed before </body>) */
+export const INFOLINKS_CONFIG = {
+  enabled: true,
+  pid: 3450365,
+  wsid: 0,
+  scriptSrc: "https://resources.infolinks.com/js/infolinks_main.js",
+} as const;
+
 /** Show labeled preview boxes in UI when live ads are not yet enabled. */
 export const ADSENSE_PREVIEW_MODE = false;
 
