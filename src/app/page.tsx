@@ -8,7 +8,7 @@ export default function HomePage() {
       {
         "@type": "WebSite",
         name: "IMVORA",
-        url: "https://immova.sortstoolstack.in",
+        url: "https://imvora.sortstoolstack.in",
         description:
           "Free, private, browser-side online image tools: compressor, resizer, cropper, format converters, background remover, watermark tools, and passport photo maker.",
       },
@@ -19,7 +19,7 @@ export default function HomePage() {
           "@type": "ListItem",
           position: index + 1,
           name: tool.name,
-          url: `https://immova.sortstoolstack.in/${tool.slug}`,
+          url: `https://imvora.sortstoolstack.in/${tool.slug}`,
         })),
       },
     ],

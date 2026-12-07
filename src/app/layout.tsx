@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://immova.sortstoolstack.in"),
+  metadataBase: new URL("https://imvora.sortstoolstack.in"),
   title: {
     default: "IMVORA — Free, Private, Browser-Side Image Tools",
     template: "%s | IMVORA",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     title: "IMVORA — All Your Image Tools in One Place",
     description:
       "Compress, resize, convert, remove backgrounds, and create passport photos instantly. Free, secure, and private — 100% browser-side.",
-    url: "https://immova.sortstoolstack.in",
+    url: "https://imvora.sortstoolstack.in",
     siteName: "IMVORA",
     locale: "en_US",
     type: "website",

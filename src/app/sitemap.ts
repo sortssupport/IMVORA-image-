@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { TOOLS } from "@/lib/tools";
 
-const BASE_URL = "https://immova.sortstoolstack.in";
+const BASE_URL = "https://imvora.sortstoolstack.in";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
