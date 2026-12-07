@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import { DashboardHome } from "@/components/DashboardHome";
 import { TOOLS } from "@/lib/tools";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   const jsonLd = {

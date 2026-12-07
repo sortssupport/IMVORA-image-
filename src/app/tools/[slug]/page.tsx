@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
+import { permanentRedirect } from "next/navigation";
 import { TOOLS } from "@/lib/tools";
 
 export function generateStaticParams() {
@@ -12,7 +12,7 @@ async function RedirectContent({
   params: Promise<{ slug: string }>;
 }): Promise<null> {
   const { slug } = await params;
-  redirect(`/${slug}`);
+  permanentRedirect(`/${slug}`);
 }
 
 export default function LegacyToolRedirect({

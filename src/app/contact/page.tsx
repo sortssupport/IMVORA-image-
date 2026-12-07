@@ -5,6 +5,9 @@ import { AdSlot } from "@/components/ads/AdSlot";
 export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with the IMVORA team for feedback or support.",
+  alternates: {
+    canonical: "/contact",
+  },
 };
 
 export default function ContactPage() {

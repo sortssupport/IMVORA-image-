@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Learn about IMVORA, a privacy-first online image processing suite that runs 100% in your browser.",
+  alternates: {
+    canonical: "/about",
+  },
 };
 
 export default function AboutPage() {

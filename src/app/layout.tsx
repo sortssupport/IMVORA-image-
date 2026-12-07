@@ -49,9 +49,6 @@ export const metadata: Metadata = {
     "watermark remover",
     "passport photo maker",
   ],
-  alternates: {
-    canonical: "/",
-  },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? {
         verification: {
