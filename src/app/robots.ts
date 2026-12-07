@@ -12,7 +12,6 @@ export default function robots(): MetadataRoute.Robots {
       "https://imvora.sortstoolstack.in/sitemap-index.xml",
       "https://imvora.sortstoolstack.in/sitemap.xml",
     ],
-    host: "https://imvora.sortstoolstack.in",
   };
 }
 
