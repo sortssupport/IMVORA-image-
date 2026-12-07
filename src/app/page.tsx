@@ -6,11 +6,26 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        name: "IMVORA — SORTS ToolStack",
+        alternateName: ["IMVORA", "IMVORA Image Tools"],
+        url: "https://imvora.sortstoolstack.in",
+        logo: "https://imvora.sortstoolstack.in/imvora-icon.png",
+        email: "sortssupport@gmail.com",
+      },
+      {
         "@type": "WebSite",
         name: "IMVORA",
+        alternateName: ["IMVORA Image Tools", "SORTS ToolStack"],
         url: "https://imvora.sortstoolstack.in",
         description:
-          "Free, private, browser-side online image tools: compressor, resizer, cropper, format converters, background remover, watermark tools, and passport photo maker.",
+          "IMVORA offers free online image compression, resizing, cropping, JPG to PNG, PNG to JPG, WebP and AVIF conversion, background removal, passport photo creation and more.",
+      },
+      {
+        "@type": "WebPage",
+        name: "IMVORA – Free Online Image Compressor, Resizer & Converter",
+        url: "https://imvora.sortstoolstack.in",
+        isPartOf: { "@id": "https://imvora.sortstoolstack.in" },
       },
       {
         "@type": "ItemList",

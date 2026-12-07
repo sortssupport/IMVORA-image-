@@ -23,31 +23,42 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://imvora.sortstoolstack.in"),
   title: {
-    default: "IMVORA — Free, Private, Browser-Side Image Tools",
+    default: "IMVORA – Free Online Image Compressor, Resizer & Converter",
     template: "%s | IMVORA",
   },
   description:
-    "Compress images under 50 KB, resize, crop, convert JPG/PNG/WebP/AVIF, remove backgrounds, erase watermarks, and make passport photos 100% free in your browser.",
+    "IMVORA offers free online image compression, resizing, cropping, JPG to PNG, PNG to JPG, WebP and AVIF conversion, background removal, passport photo creation and more.",
   keywords: [
-    "image compressor",
-    "compress image under 50kb",
-    "image resizer",
-    "image cropper",
-    "jpg to png",
-    "png to jpg",
-    "webp converter",
-    "avif converter",
-    "image to base64",
+    "IMVORA",
+    "IMVORA Image Tools",
+    "IMVORA Image Compressor",
+    "Free Image Tools",
+    "Online Image Compressor",
+    "Image Resizer Online",
+    "Image Converter",
+    "Image Editing Tools",
+    "compress image to 50KB",
+    "compress image to 100KB",
+    "JPG to PNG",
+    "PNG to JPG",
+    "WebP converter",
+    "AVIF converter",
+    "image to Base64",
     "background remover",
     "image watermark",
     "watermark remover",
     "passport photo maker",
-    "privacy-first image tools",
-    "imvora",
   ],
   alternates: {
     canonical: "/",
   },
+  ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        verification: {
+          google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+        },
+      }
+    : {}),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

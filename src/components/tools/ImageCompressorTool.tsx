@@ -190,6 +190,7 @@ export function ImageCompressorTool() {
   const isSlidingRef = useRef<boolean>(false);
 
   const resultUrlsRef = useRef<Set<string>>(new Set());
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const revokeResults = (list: CompressedResult[]) => {
     list.forEach((r) => {
@@ -399,6 +400,9 @@ export function ImageCompressorTool() {
         tool: "image-compressor",
         count: nextResults.length,
       });
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
     }
   };
 
@@ -795,7 +799,7 @@ export function ImageCompressorTool() {
 
       {/* Step 4 & 5: Clear Results */}
       {results.length > 0 && (
-        <div className="space-y-4">
+        <div ref={resultsRef} className="scroll-mt-20 space-y-4">
           {totals && (
             <div
               className={`rounded-2xl border p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 ${

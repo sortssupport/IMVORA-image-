@@ -2,8 +2,9 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronRight, Lock } from "lucide-react";
 import { TOOLS, getToolBySlug, type ToolSlug } from "@/lib/tools";
+import { TOOL_SEO_CONTENT } from "@/lib/tool-seo";
 import type { GoogleAdSlotKey } from "@/lib/ads-config";
 import { ToolIcon } from "@/components/ToolIcon";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
@@ -40,18 +41,25 @@ export async function generateMetadata({
     return { title: "Tool Not Found" };
   }
 
+  const seo = TOOL_SEO_CONTENT[tool.slug];
+
   return {
-    title: `${tool.name} — Free Online & Private`,
-    description: `${tool.description} Runs 100% locally in your browser with zero server uploads.`,
+    title: seo.seoTitle,
+    description: seo.seoDescription,
     keywords: tool.keywords,
     alternates: {
       canonical: `/${tool.slug}`,
     },
     openGraph: {
-      title: `${tool.name} | IMVORA`,
-      description: tool.description,
-      url: `/${tool.slug}`,
+      title: `${seo.seoTitle} | IMVORA`,
+      description: seo.seoDescription,
+      url: `https://imvora.sortstoolstack.in/${tool.slug}`,
       type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${seo.seoTitle} | IMVORA`,
+      description: seo.seoDescription,
     },
   };
 }
@@ -84,18 +92,60 @@ async function ToolPageContent({
     (t) => t.slug !== tool.slug && t.category !== tool.category
   );
 
+  const seo = TOOL_SEO_CONTENT[tool.slug];
+  const toolUrl = `https://imvora.sortstoolstack.in/${tool.slug}`;
+
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: `${tool.name} — IMVORA`,
-    description: tool.description,
-    applicationCategory: "MultimediaApplication",
-    operatingSystem: "Any (Web Browser)",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        name: seo.seoTitle,
+        description: seo.seoDescription,
+        url: toolUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://imvora.sortstoolstack.in/",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: tool.name,
+            item: toolUrl,
+          },
+        ],
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: `${tool.name} — IMVORA`,
+        description: seo.seoDescription,
+        url: toolUrl,
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Any (Web Browser)",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: seo.faqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 
   return (
@@ -108,15 +158,46 @@ async function ToolPageContent({
       />
 
       {/* Breadcrumb */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm"
+      >
+        <ol className="flex flex-wrap items-center gap-1.5 text-slate-500 dark:text-zinc-400">
+          <li>
+            <Link
+              href="/"
+              className="font-medium hover:text-indigo-600 dark:hover:text-[#12D9F5] transition-colors"
+            >
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="h-3.5 w-3.5" />
+          </li>
+          <li>
+            <Link
+              href="/#all-tools"
+              className="hover:text-indigo-600 dark:hover:text-[#12D9F5] transition-colors"
+            >
+              {tool.category}
+            </Link>
+          </li>
+          <li aria-hidden="true">
+            <ChevronRight className="h-3.5 w-3.5" />
+          </li>
+          <li className="font-semibold text-slate-900 dark:text-white" aria-current="page">
+            {tool.name}
+          </li>
+        </ol>
+
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 dark:text-zinc-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
         >
-          <ArrowLeft className="h-4 w-4" />
-          Back to All Tools
+          <ArrowLeft className="h-3.5 w-3.5" />
+          All Tools
         </Link>
-      </div>
+      </nav>
 
       {/* Tool Header */}
       <div className="mb-8 flex flex-col sm:flex-row sm:items-center gap-4">
@@ -148,8 +229,103 @@ async function ToolPageContent({
         )}
       </div>
 
+      {/* Detailed Tool SEO Content, Instructions, Formats, Use Cases & FAQs */}
+      <section className="mt-14 space-y-10 border-t border-slate-200 dark:border-zinc-800 pt-10">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7 space-y-6">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
+                About {tool.name}
+              </h2>
+              <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {seo.intro.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+                How to Use {tool.name}
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {seo.howToSteps.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-2xl sorts-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Supported Formats &amp; Limitations
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {seo.supportedFormats}
+              </p>
+              <p className="text-xs leading-relaxed text-slate-500 dark:text-[#AAB4D0]/85 pt-1">
+                {seo.limitations}
+              </p>
+            </div>
+
+            <div className="rounded-2xl sorts-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Common Use Cases
+              </h3>
+              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {seo.useCases.map((uc, i) => (
+                  <li key={i}>{uc}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#12D9F5]/30 bg-[#12D9F5]/5 p-5 space-y-2">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-[#F8FAFC]">
+                <Lock className="h-3.5 w-3.5 text-[#12D9F5]" />
+                100% Local Browser Processing
+              </p>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                Your images stay on your device. Nothing is uploaded to or stored on IMVORA servers.
+                Read our{" "}
+                <Link href="/privacy" className="underline font-semibold text-[#12D9F5]">
+                  Privacy Policy
+                </Link>{" "}
+                or{" "}
+                <Link
+                  href={`/blog/${seo.relatedGuide.slug}`}
+                  className="underline font-semibold text-[#12D9F5]"
+                >
+                  {seo.relatedGuide.title}
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Visible FAQs (matches FAQPage JSON-LD) */}
+        <div className="space-y-4">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
+            Frequently Asked Questions
+          </h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {seo.faqs.map((faq, i) => (
+              <div key={i} className="rounded-2xl sorts-card p-5 space-y-1.5">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                  {faq.question}
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Related & Internal Links */}
-      <section className="mt-14 border-t border-slate-200 dark:border-zinc-800 pt-8 space-y-6">
+      <section className="mt-12 border-t border-slate-200 dark:border-zinc-800 pt-8 space-y-6">
         {relatedTools.length > 0 && (
           <div>
             <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-3">

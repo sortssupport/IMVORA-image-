@@ -9,6 +9,7 @@ import { useTheme } from "@/context/ThemeContext";
 const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/#all-tools", label: "All Tools" },
+  { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/privacy", label: "Privacy" },
 ];

@@ -80,6 +80,7 @@ export function WebpConverterTool() {
   const [compareTarget, setCompareTarget] = useState<WebpResult | null>(null);
 
   const resultUrlsRef = useRef<Set<string>>(new Set());
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const revokeResults = (list: WebpResult[]) => {
     list.forEach((r) => {
@@ -152,6 +153,11 @@ export function WebpConverterTool() {
     });
     setFileErrors(nextErrors);
     setConverting(false);
+    if (nextResults.length > 0) {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   };
 
   const handleDownloadAllZip = async () => {
@@ -408,7 +414,7 @@ export function WebpConverterTool() {
           </div>
 
           {/* Cards Grid */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={resultsRef} className="scroll-mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((item) => {
               const res = results.find((r) => r.id === item.id);
               const err = fileErrors[item.id];

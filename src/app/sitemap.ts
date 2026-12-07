@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { TOOLS } from "@/lib/tools";
+import { BLOG_POSTS } from "@/lib/blog-posts";
 
 const BASE_URL = "https://imvora.sortstoolstack.in";
 
@@ -9,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: BASE_URL,
       changeFrequency: "weekly",
       priority: 1.0,
+    },
+    {
+      url: `${BASE_URL}/blog`,
+      changeFrequency: "weekly",
+      priority: 0.8,
     },
     {
       url: `${BASE_URL}/about`,
@@ -38,6 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
-  return [...staticPages, ...toolPages];
-}
+  const blogPages: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
+  return [...staticPages, ...toolPages, ...blogPages];
+}

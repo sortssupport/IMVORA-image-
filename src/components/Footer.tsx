@@ -20,6 +20,7 @@ const CONVERTER_LINKS = [
 ];
 
 const COMPANY_LINKS = [
+  { href: "/blog", label: "Image Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },

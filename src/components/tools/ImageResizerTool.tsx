@@ -90,6 +90,7 @@ export function ImageResizerTool() {
   const [previewTarget, setPreviewTarget] = useState<ResizedResult | null>(null);
 
   const resultUrlsRef = useRef<Set<string>>(new Set());
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   const revokeResults = (list: ResizedResult[]) => {
     list.forEach((r) => {
@@ -198,6 +199,11 @@ export function ImageResizerTool() {
     });
     setFileErrors(nextErrors);
     setProcessing(false);
+    if (nextResults.length > 0) {
+      setTimeout(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
   };
 
   const handleDownloadAllZip = async () => {
@@ -548,7 +554,7 @@ export function ImageResizerTool() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div ref={resultsRef} className="scroll-mt-20 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {images.map((item) => {
               const res = results.find((r) => r.id === item.id);
               const err = fileErrors[item.id];

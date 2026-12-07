@@ -255,6 +255,62 @@ export function DashboardHome() {
       </section>
 
       <AdSlot slotKey="HOME_CONTENT_MIDDLE" />
+
+      {/* SEO Overview: Privacy, Supported Formats & Guides */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="rounded-3xl sorts-card p-6 sm:p-10 space-y-8">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC]">
+              Why Choose IMVORA Online Image Tools?
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+              IMVORA (by SORTS ToolStack) brings 12 fast, browser-based image utilities into one
+              clean workspace. Whether you need to compress an image under 50 KB for an exam form,
+              resize photos to exact pixel dimensions, convert between JPG, PNG, WebP, and AVIF,
+              remove a photo background, erase a watermark, or prepare a compliant passport photo,
+              every step runs locally inside your browser with zero server uploads.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 text-sm">
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                100% Browser-Side Privacy
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                All 12 tools process images on your own device using HTML5 Canvas, Web Workers, and
+                local WebAssembly. Your photos are never uploaded to or stored on any external server.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                Supported Formats
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                Work seamlessly with JPEG/JPG, PNG (with transparency), WebP, AVIF, and Base64 data
+                URIs. Export print-ready passport sheets or batch-download results as a ZIP archive.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                Step-by-Step Image Guides
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                Learn how to hit strict 50 KB or 100 KB targets, choose between JPG, PNG, and WebP,
+                and prepare official passport photos in our{" "}
+                <Link
+                  href="/blog"
+                  className="font-semibold text-[#7828F5] dark:text-[#12D9F5] hover:underline"
+                >
+                  IMVORA Image Guides
+                </Link>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <AdSlot slotKey="ALL_TOOLS_BOTTOM" />
       <AdSlot slotKey="HOME_FOOTER" format="horizontal" />
     </div>
