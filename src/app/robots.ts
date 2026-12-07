@@ -8,7 +8,10 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://imvora.sortstoolstack.in/sitemap.xml",
+    sitemap: [
+      "https://imvora.sortstoolstack.in/sitemap-index.xml",
+      "https://imvora.sortstoolstack.in/sitemap.xml",
+    ],
     host: "https://imvora.sortstoolstack.in",
   };
 }
