@@ -10,6 +10,7 @@ import {
   OTHER_AD_SLOTS,
   getAdProviderForSlot,
   type AdSlotKey,
+  type AdsterraSlotConfig,
   type GoogleAdSlotKey,
   type OtherAdSlotKey,
 } from "@/lib/ads-config";
@@ -26,20 +27,88 @@ interface AdSlotProps {
   className?: string;
 }
 
+function AdsterraUnit({
+  slotKey,
+  config,
+  className,
+}: {
+  slotKey: OtherAdSlotKey;
+  config: AdsterraSlotConfig;
+  className: string;
+}) {
+  const nativeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (config.type !== "native" || !nativeRef.current) return;
+    const container = nativeRef.current;
+    container.innerHTML = "";
+
+    const adDiv = document.createElement("div");
+    adDiv.id = `container-${config.key}`;
+    container.appendChild(adDiv);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.setAttribute("data-cfasync", "false");
+    script.src = config.scriptSrc;
+    container.appendChild(script);
+
+    return () => {
+      container.innerHTML = "";
+    };
+  }, [config]);
+
+  if (config.type === "banner") {
+    const w = config.width ?? 728;
+    const h = config.height ?? 90;
+    const srcDoc = `<!doctype html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;"><script>atOptions={'key':'${config.key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="${config.scriptSrc}"></script></body></html>`;
+
+    return (
+      <aside
+        aria-label="Sponsored placement"
+        data-ad-provider="adsterra"
+        data-ad-slot-key={slotKey}
+        className={`my-6 mx-auto flex w-full max-w-5xl justify-center px-4 sm:px-6 lg:px-8 ${className}`}
+      >
+        <iframe
+          title={`Ad ${slotKey}`}
+          srcDoc={srcDoc}
+          width={w}
+          height={h}
+          scrolling="no"
+          frameBorder={0}
+          className="max-w-full overflow-hidden border-0"
+        />
+      </aside>
+    );
+  }
+
+  return (
+    <aside
+      aria-label="Sponsored placement"
+      data-ad-provider="adsterra"
+      data-ad-slot-key={slotKey}
+      className={`my-6 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 ${className}`}
+    >
+      <div ref={nativeRef} className="w-full" />
+    </aside>
+  );
+}
+
 export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps) {
   const pushedRef = useRef(false);
   const provider = getAdProviderForSlot(slotKey);
 
   const googleSlotId =
     provider === "google" ? GOOGLE_AD_SLOTS[slotKey as GoogleAdSlotKey] : "";
-  const otherSlotId =
-    provider === "other" ? OTHER_AD_SLOTS[slotKey as OtherAdSlotKey] : "";
+  const otherConfig =
+    provider === "other" ? OTHER_AD_SLOTS[slotKey as OtherAdSlotKey] : null;
 
   const isLiveGoogle = Boolean(
     provider === "google" && ADSENSE_ENABLED && ADSENSE_CLIENT_ID && googleSlotId
   );
   const isLiveOther = Boolean(
-    provider === "other" && OTHER_ADS_ENABLED && otherSlotId
+    provider === "other" && OTHER_ADS_ENABLED && otherConfig?.key && otherConfig?.scriptSrc
   );
 
   useEffect(() => {
@@ -72,14 +141,12 @@ export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps
     );
   }
 
-  if (isLiveOther) {
+  if (isLiveOther && otherConfig) {
     return (
-      <aside
-        aria-label="Sponsored placement"
-        data-ad-provider="other"
-        data-ad-slot-key={slotKey}
-        data-other-slot-id={otherSlotId}
-        className={`my-6 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 ${className}`}
+      <AdsterraUnit
+        slotKey={slotKey as OtherAdSlotKey}
+        config={otherConfig}
+        className={className}
       />
     );
   }
@@ -124,14 +191,14 @@ export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps
                 : "bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/20 dark:text-fuchsia-300"
             }`}
           >
-            {isGoogle ? `Google AdSense #${slotIndex}/15` : `Other Ad #${slotIndex}/15`}
+            {isGoogle ? `Google AdSense #${slotIndex}/15` : `Adsterra #${slotIndex}/15`}
           </span>
           <code className="rounded bg-white px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 ring-1 ring-slate-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700">
             {slotKey}
           </code>
         </div>
         <p className="mt-1.5 text-xs text-slate-500 dark:text-zinc-400">
-          {isGoogle ? "Google AdSense" : "Other Ad Network"} ({format}) — configure in{" "}
+          {isGoogle ? "Google AdSense" : "Adsterra"} ({format}) — configure in{" "}
           <span className="font-mono">src/lib/ads-config.ts</span>
         </p>
       </div>
