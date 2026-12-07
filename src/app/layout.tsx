@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     template: "%s | IMVORA",
   },
   description:
-    "IMVORA offers free online image compression, resizing, cropping, JPG to PNG, PNG to JPG, WebP and AVIF conversion, background removal, passport photo creation and more.",
+    "Free online image tools by IMVORA: compress, resize, crop, convert JPG, PNG, WebP & AVIF, remove backgrounds and make passport photos.",
   keywords: [
     "IMVORA",
     "IMVORA Image Tools",

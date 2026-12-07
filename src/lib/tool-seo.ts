@@ -528,7 +528,7 @@ export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoContent> = {
   "passport-photo-maker": {
     seoTitle: "Passport Photo Maker Online – India, USA, UK & A4 Print Sheet",
     seoDescription:
-      "Create official-size passport and ID photos online with automatic background removal, white/blue background colors, country presets (India, USA, UK, Canada, UAE, EU), and A4/4×6 print sheets.",
+      "Make official-size passport and ID photos online: auto background removal, white or blue backgrounds, presets for India, USA, UK & more, and print sheets.",
     intro: [
       "The IMVORA Passport Photo Maker is a complete browser-based studio for passport, visa, PAN, and ID card photos. Start with any portrait, automatically remove the background locally using MediaPipe segmentation, refine hair or shoulders with manual Erase and Restore brushes, and pick compliant background colors like Pure White or Light Blue.",
       "Choose country-specific presets (India, USA, UK, Canada, Australia, UAE, European Union) at 300 DPI, align your face inside the oval guide, and download either a single passport photo or a ready-to-print 4×6 or A4 sheet.",

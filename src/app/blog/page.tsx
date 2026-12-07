@@ -6,7 +6,7 @@ import { BLOG_POSTS } from "@/lib/blog-posts";
 export const metadata: Metadata = {
   title: "Image Guides & Tutorials — Compression, Formats & Passport Photos",
   description:
-    "Step-by-step guides on compressing images under 50KB, resizing photos for online applications, converting JPG/PNG/WebP, removing backgrounds, and creating passport photos.",
+    "Step-by-step guides to compress images under 50KB, resize photos for online forms, convert JPG/PNG/WebP, remove backgrounds and make passport photos.",
   alternates: {
     canonical: "/blog",
   },
