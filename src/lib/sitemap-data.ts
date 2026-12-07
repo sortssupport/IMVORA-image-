@@ -1,5 +1,6 @@
 import { TOOLS } from "@/lib/tools";
 import { BLOG_POSTS } from "@/lib/blog-posts";
+import { COMPRESS_LANDING_PAGES } from "@/lib/compress-landing";
 
 export const BASE_URL = "https://imvora.sortstoolstack.in";
 
@@ -25,10 +26,19 @@ export const PAGE_ENTRIES: SitemapEntry[] = [
   "/disclaimer",
 ].map((path) => ({ url: `${BASE_URL}${path}`, lastmod: SITE_LAST_UPDATED }));
 
-export const TOOL_ENTRIES: SitemapEntry[] = TOOLS.map((tool) => ({
-  url: `${BASE_URL}/${tool.slug}`,
-  lastmod: SITE_LAST_UPDATED,
-}));
+/** Date the size-specific compressor pages (/compress-image-to-*) last changed. */
+export const COMPRESS_PAGES_LAST_UPDATED = "2026-12-07";
+
+export const TOOL_ENTRIES: SitemapEntry[] = [
+  ...TOOLS.map((tool) => ({
+    url: `${BASE_URL}/${tool.slug}`,
+    lastmod: SITE_LAST_UPDATED,
+  })),
+  ...COMPRESS_LANDING_PAGES.map((page) => ({
+    url: `${BASE_URL}/${page.slug}`,
+    lastmod: COMPRESS_PAGES_LAST_UPDATED,
+  })),
+];
 
 export const POST_ENTRIES: SitemapEntry[] = BLOG_POSTS.map((post) => ({
   url: `${BASE_URL}/blog/${post.slug}`,

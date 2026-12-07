@@ -14,7 +14,7 @@ export interface ToolSeoContent {
 
 export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoContent> = {
   "image-compressor": {
-    seoTitle: "Online Image Compressor – Compress JPG, PNG & WebP Under 50KB",
+    seoTitle: "Image Compressor – Compress JPG, PNG & WebP Online Free",
     seoDescription:
       "Compress images online without losing visible quality. Reduce JPG, PNG, WebP, and AVIF file sizes under 50KB, 100KB, 200KB, or 500KB locally in your browser.",
     intro: [

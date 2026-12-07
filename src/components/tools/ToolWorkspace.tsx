@@ -61,10 +61,17 @@ const WatermarkRemoverTool = dynamic(
   { loading: () => <ToolSkeleton /> }
 );
 
-export function ToolWorkspace({ slug }: { slug: ToolSlug }) {
+export function ToolWorkspace({
+  slug,
+  initialTargetKb,
+}: {
+  slug: ToolSlug;
+  /** Only used by the image compressor: preselected target size in KB. */
+  initialTargetKb?: number;
+}) {
   switch (slug) {
     case "image-compressor":
-      return <ImageCompressorTool />;
+      return <ImageCompressorTool initialTargetKb={initialTargetKb} />;
     case "image-resizer":
       return <ImageResizerTool />;
     case "image-cropper":

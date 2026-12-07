@@ -2,9 +2,30 @@ import type { Metadata } from "next";
 import { DashboardHome } from "@/components/DashboardHome";
 import { TOOLS } from "@/lib/tools";
 
+const HOME_TITLE = "Photo Compressor – Compress Images Online Free | IMVORA";
+const HOME_DESCRIPTION =
+  "Compress JPG, PNG and WebP images online for free with IMVORA. Reduce image size to 20KB, 50KB, 100KB or your desired size while maintaining quality.";
+
 export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: HOME_DESCRIPTION,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: "https://imvora.sortstoolstack.in",
+    siteName: "IMVORA",
+    locale: "en_US",
+    type: "website",
+    images: ["/imvora-icon.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ["/imvora-icon.png"],
   },
 };
 
@@ -30,7 +51,8 @@ export default function HomePage() {
       },
       {
         "@type": "WebPage",
-        name: "IMVORA – Free Online Image Compressor, Resizer & Converter",
+        name: HOME_TITLE,
+        description: HOME_DESCRIPTION,
         url: "https://imvora.sortstoolstack.in",
         isPartOf: { "@id": "https://imvora.sortstoolstack.in" },
       },

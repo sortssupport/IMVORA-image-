@@ -10,6 +10,11 @@ import { ToolIcon } from "@/components/ToolIcon";
 import { ToolWorkspace } from "@/components/tools/ToolWorkspace";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { CompressLandingPageView } from "@/components/CompressLandingPage";
+import {
+  COMPRESS_LANDING_PAGES,
+  getCompressLandingPage,
+} from "@/lib/compress-landing";
 
 const TOOL_AD_SLOTS: Record<ToolSlug, { top: AdSlotKey; afterResult?: AdSlotKey }> = {
   "image-compressor": { top: "COMPRESSOR_TOP", afterResult: "COMPRESSOR_AFTER_RESULT" },
@@ -27,7 +32,10 @@ const TOOL_AD_SLOTS: Record<ToolSlug, { top: AdSlotKey; afterResult?: AdSlotKey 
 };
 
 export function generateStaticParams() {
-  return TOOLS.map((tool) => ({ slug: tool.slug }));
+  return [
+    ...TOOLS.map((tool) => ({ slug: tool.slug })),
+    ...COMPRESS_LANDING_PAGES.map((page) => ({ slug: page.slug })),
+  ];
 }
 
 export async function generateMetadata({
@@ -36,6 +44,28 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+
+  const landing = getCompressLandingPage(slug);
+  if (landing) {
+    const url = `https://imvora.sortstoolstack.in/${landing.slug}`;
+    return {
+      title: { absolute: `${landing.seoTitle} | IMVORA` },
+      description: landing.seoDescription,
+      alternates: { canonical: `/${landing.slug}` },
+      openGraph: {
+        title: `${landing.seoTitle} | IMVORA`,
+        description: landing.seoDescription,
+        url,
+        type: "website",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: `${landing.seoTitle} | IMVORA`,
+        description: landing.seoDescription,
+      },
+    };
+  }
+
   const tool = getToolBySlug(slug);
   if (!tool) {
     return { title: "Tool Not Found" };
@@ -80,6 +110,12 @@ async function ToolPageContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+
+  const landing = getCompressLandingPage(slug);
+  if (landing) {
+    return <CompressLandingPageView page={landing} />;
+  }
+
   const tool = getToolBySlug(slug);
   if (!tool) {
     notFound();
@@ -228,6 +264,26 @@ async function ToolPageContent({
           <AdSlot slotKey={TOOL_AD_SLOTS[tool.slug].afterResult!} />
         )}
       </div>
+
+      {tool.slug === "image-compressor" && (
+        <nav
+          aria-label="Compress to an exact size"
+          className="mt-8 rounded-2xl sorts-card p-5 flex flex-wrap items-center gap-2"
+        >
+          <span className="text-sm font-semibold text-slate-900 dark:text-[#F8FAFC] mr-2">
+            Need an exact size?
+          </span>
+          {COMPRESS_LANDING_PAGES.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/${page.slug}`}
+              className="rounded-lg sorts-btn-secondary border px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              {page.label}
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {/* Detailed Tool SEO Content, Instructions, Formats, Use Cases & FAQs */}
       <section className="mt-14 space-y-10 border-t border-slate-200 dark:border-zinc-800 pt-10">

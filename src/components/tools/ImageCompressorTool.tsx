@@ -152,7 +152,17 @@ function resolveOriginalMime(fileType: string, fileName: string): CompressibleMi
   return null;
 }
 
-export function ImageCompressorTool() {
+export interface ImageCompressorToolProps {
+  /** Preselect a target file size in KB (used by size-specific landing pages). */
+  initialTargetKb?: number;
+}
+
+function initialTargetFor(kb?: number): TargetPreset {
+  if (!kb) return "none";
+  return TARGET_PRESETS.find((p) => p.bytes === kb * 1_000)?.id ?? "custom";
+}
+
+export function ImageCompressorTool({ initialTargetKb }: ImageCompressorToolProps = {}) {
   const { images, addFiles, removeImage, clearImages } = useUploadedImages();
 
   const avifSupported = useSyncExternalStore(
@@ -164,8 +174,12 @@ export function ImageCompressorTool() {
   // Quality & Target Size (Original is default)
   const [preset, setPreset] = useState<QualityPresetId>("original");
   const [customQuality, setCustomQuality] = useState<number>(80);
-  const [targetPreset, setTargetPreset] = useState<TargetPreset>("none");
-  const [customTargetValue, setCustomTargetValue] = useState<number>(150);
+  const [targetPreset, setTargetPreset] = useState<TargetPreset>(() =>
+    initialTargetFor(initialTargetKb)
+  );
+  const [customTargetValue, setCustomTargetValue] = useState<number>(() =>
+    initialTargetKb && initialTargetFor(initialTargetKb) === "custom" ? initialTargetKb : 150
+  );
   const [customTargetUnit, setCustomTargetUnit] = useState<"KB" | "MB">("KB");
 
   // Collapsible Advanced Settings

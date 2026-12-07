@@ -8,6 +8,7 @@ import {
   X,
 } from "lucide-react";
 import { TOOL_CATEGORIES, TOOLS, type ToolCategory } from "@/lib/tools";
+import { COMPRESS_LANDING_PAGES } from "@/lib/compress-landing";
 import { formatBytes } from "@/lib/image-processing";
 import { useUploadedImages } from "@/context/ImageContext";
 import { Dropzone } from "./Dropzone";
@@ -47,12 +48,16 @@ export function DashboardHome() {
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="text-center">
             <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC] sm:text-5xl">
-              All Your Image Tools in{" "}
-              <span className="sorts-gradient-text">One Place.</span>
+              Free Online{" "}
+              <span className="sorts-gradient-text">Photo Compressor</span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-2xl text-base text-slate-600 dark:text-[#AAB4D0] leading-relaxed">
-              Compress, resize, convert and edit images instantly. Free, secure and private.
+            <p className="mx-auto mt-4 max-w-2xl text-lg font-semibold text-slate-800 dark:text-[#F8FAFC]">
+              Compress Images to 20KB, 50KB, 100KB and More
+            </p>
+            <p className="mx-auto mt-2 max-w-2xl text-base text-slate-600 dark:text-[#AAB4D0] leading-relaxed">
+              Shrink JPG, PNG and WebP photos in seconds, plus resize, convert and edit them.
+              Free, secure and private: everything runs in your browser.
             </p>
           </div>
 
@@ -61,10 +66,35 @@ export function DashboardHome() {
             <Dropzone
               onFilesSelected={addFiles}
               multiple
-              title="Drop images here to start editing"
-              subtitle="Drag and drop one or multiple images, or click Browse Files. Select any tool below to process them immediately."
+              title="Drop photos here to compress or edit"
+              subtitle="Drag and drop one or multiple images, or click Browse Files. Then pick a target size or any tool below."
             />
           </div>
+
+          {/* Compress-to-size shortcuts */}
+          <nav
+            aria-label="Compress to a target size"
+            className="mt-5 flex flex-wrap items-center justify-center gap-2"
+          >
+            <span className="text-xs font-medium text-slate-500 dark:text-[#AAB4D0] mr-1">
+              Compress to:
+            </span>
+            {COMPRESS_LANDING_PAGES.map((page) => (
+              <Link
+                key={page.slug}
+                href={`/${page.slug}`}
+                className="rounded-lg sorts-btn-secondary border px-3 py-1.5 text-xs font-semibold transition-colors"
+              >
+                {page.targetKb} KB
+              </Link>
+            ))}
+            <Link
+              href="/image-compressor"
+              className="rounded-lg sorts-btn-secondary border px-3 py-1.5 text-xs font-semibold transition-colors"
+            >
+              Custom size
+            </Link>
+          </nav>
 
           {/* Live Uploaded Images Strip */}
           {images.length > 0 && (
@@ -255,6 +285,90 @@ export function DashboardHome() {
       </section>
 
       <AdSlot slotKey="HOME_CONTENT_MIDDLE" />
+
+      {/* Photo compression explainer */}
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
+        <div className="rounded-3xl sorts-card p-6 sm:p-10 space-y-8">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-[#F8FAFC]">
+              How the IMVORA Photo Compressor Works
+            </h2>
+            <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+              A photo straight from a phone camera is often 2–5 MB, far more than most websites,
+              forms and email services need. Compressing it removes detail your eye cannot see and
+              stores the rest more efficiently, so the file becomes many times smaller while the
+              picture looks the same.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 text-sm">
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                Hit an exact file size
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                Choose a target like 20 KB, 50 KB or 100 KB and IMVORA searches for the highest
+                quality that fits under it, shrinking dimensions only if it has to. Ideal for exam
+                and job application forms with strict upload limits.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                JPG, PNG and WebP
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                JPG and WebP use lossy compression, which gives the biggest savings for photos.
+                PNG is lossless, so for strict size targets IMVORA converts it to JPG, or WebP when
+                the image has transparency. AVIF is supported too.
+              </p>
+            </div>
+            <div className="rounded-2xl bg-[var(--surface)] border border-[var(--border)] p-5 space-y-2">
+              <h3 className="font-semibold text-slate-900 dark:text-[#F8FAFC]">
+                Check quality before you download
+              </h3>
+              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                Every result has a Before &amp; After comparison with zoom, so you can confirm the
+                compressed photo still looks right. Compress many photos at once and download them
+                as a single ZIP.
+              </p>
+            </div>
+          </div>
+
+          <p className="text-sm text-slate-600 dark:text-[#AAB4D0]">
+            Start with the{" "}
+            <Link
+              href="/image-compressor"
+              className="font-semibold text-[#7828F5] dark:text-[#12D9F5] hover:underline"
+            >
+              Image Compressor
+            </Link>
+            , jump straight to{" "}
+            {COMPRESS_LANDING_PAGES.map((page, i) => (
+              <span key={page.slug}>
+                <Link
+                  href={`/${page.slug}`}
+                  className="font-semibold text-[#7828F5] dark:text-[#12D9F5] hover:underline"
+                >
+                  {page.targetKb}KB
+                </Link>
+                {i < COMPRESS_LANDING_PAGES.length - 2
+                  ? ", "
+                  : i === COMPRESS_LANDING_PAGES.length - 2
+                    ? " or "
+                    : ""}
+              </span>
+            ))}
+            , or read{" "}
+            <Link
+              href="/blog/how-to-reduce-jpg-size-without-losing-quality"
+              className="font-semibold text-[#7828F5] dark:text-[#12D9F5] hover:underline"
+            >
+              how to reduce JPG size without losing quality
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
 
       {/* SEO Overview: Privacy, Supported Formats & Guides */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
