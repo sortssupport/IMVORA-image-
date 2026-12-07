@@ -25,6 +25,7 @@ const COMPANY_LINKS = [
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
   { href: "/terms", label: "Terms and Conditions" },
+  { href: "/disclaimer", label: "Disclaimer" },
 ];
 
 export function Footer() {

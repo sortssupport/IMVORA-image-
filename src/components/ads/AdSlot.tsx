@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useMemo, useRef, useSyncExternalStore } from "react";
 import {
   ADSENSE_CLIENT_ID,
   ADSENSE_ENABLED,
@@ -27,58 +27,82 @@ interface AdSlotProps {
   className?: string;
 }
 
-function AdsterraUnit({
+export const AdsterraSlot = memo(function AdsterraSlot({
   slotKey,
   config,
-  className,
+  className = "",
 }: {
   slotKey: OtherAdSlotKey;
   config: AdsterraSlotConfig;
-  className: string;
+  className?: string;
 }) {
-  const nativeRef = useRef<HTMLDivElement>(null);
+  const scriptHostRef = useRef<HTMLDivElement>(null);
+  const loadedKeyRef = useRef<string | null>(null);
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  const w = config.width ?? 728;
+  const h = config.height ?? 90;
+
+  const bannerSrcDoc = useMemo(() => {
+    if (config.type !== "banner") return "";
+    return `<!doctype html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;"><script>atOptions={'key':'${config.key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script data-cfasync="false" src="${config.scriptSrc}"></script></body></html>`;
+  }, [config.type, config.key, config.scriptSrc, w, h]);
 
   useEffect(() => {
-    if (config.type !== "native" || !nativeRef.current) return;
-    const container = nativeRef.current;
-    container.innerHTML = "";
+    if (config.type !== "native" || !scriptHostRef.current) return;
+    if (loadedKeyRef.current === config.key) return;
 
-    const adDiv = document.createElement("div");
-    adDiv.id = `container-${config.key}`;
-    container.appendChild(adDiv);
+    // Ensure container exists in DOM before injecting script, and prevent duplicate script tags
+    const containerEl = document.getElementById(`container-${config.key}`);
+    if (!containerEl) return;
 
+    const existing = document.querySelector(
+      `script[data-adsterra-src="${config.scriptSrc}"]`
+    );
+    if (existing) {
+      loadedKeyRef.current = config.key;
+      return;
+    }
+
+    loadedKeyRef.current = config.key;
     const script = document.createElement("script");
     script.async = true;
+    script.setAttribute("fetchpriority", "high");
     script.setAttribute("data-cfasync", "false");
+    script.setAttribute("data-adsterra-src", config.scriptSrc);
     script.src = config.scriptSrc;
-    container.appendChild(script);
-
-    return () => {
-      container.innerHTML = "";
-    };
+    scriptHostRef.current.appendChild(script);
   }, [config]);
 
   if (config.type === "banner") {
-    const w = config.width ?? 728;
-    const h = config.height ?? 90;
-    const srcDoc = `<!doctype html><html><body style="margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;"><script>atOptions={'key':'${config.key}','format':'iframe','height':${h},'width':${w},'params':{}};</script><script src="${config.scriptSrc}"></script></body></html>`;
-
     return (
       <aside
         aria-label="Sponsored placement"
         data-ad-provider="adsterra"
+        data-ad-unit-id={config.unitId}
         data-ad-slot-key={slotKey}
-        className={`my-6 mx-auto flex w-full max-w-5xl justify-center px-4 sm:px-6 lg:px-8 ${className}`}
+        className={`my-6 mx-auto flex w-full max-w-5xl justify-center overflow-hidden px-4 sm:px-6 lg:px-8 ${className}`}
       >
-        <iframe
-          title={`Ad ${slotKey}`}
-          srcDoc={srcDoc}
-          width={w}
-          height={h}
-          scrolling="no"
-          frameBorder={0}
-          className="max-w-full overflow-hidden border-0"
-        />
+        <div
+          style={{ minHeight: `${h}px`, maxWidth: `${w}px` }}
+          className="flex w-full items-center justify-center overflow-hidden"
+        >
+          {isClient ? (
+            <iframe
+              title={`Ad ${slotKey}`}
+              srcDoc={bannerSrcDoc}
+              width={w}
+              height={h}
+              scrolling="no"
+              frameBorder={0}
+              className="max-w-full overflow-hidden border-0"
+            />
+          ) : null}
+        </div>
       </aside>
     );
   }
@@ -87,13 +111,16 @@ function AdsterraUnit({
     <aside
       aria-label="Sponsored placement"
       data-ad-provider="adsterra"
+      data-ad-unit-id={config.unitId}
       data-ad-slot-key={slotKey}
-      className={`my-6 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 ${className}`}
+      className={`my-6 mx-auto w-full max-w-5xl overflow-hidden px-4 sm:px-6 lg:px-8 ${className}`}
     >
-      <div ref={nativeRef} className="w-full" />
+      <div ref={scriptHostRef} className="w-full min-h-[90px]">
+        <div id={`container-${config.key}`} className="w-full" />
+      </div>
     </aside>
   );
-}
+});
 
 export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps) {
   const pushedRef = useRef(false);
@@ -143,7 +170,7 @@ export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps
 
   if (isLiveOther && otherConfig) {
     return (
-      <AdsterraUnit
+      <AdsterraSlot
         slotKey={slotKey as OtherAdSlotKey}
         config={otherConfig}
         className={className}

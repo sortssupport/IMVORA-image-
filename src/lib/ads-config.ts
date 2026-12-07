@@ -7,6 +7,30 @@
 export const ADSENSE_ENABLED = true;
 export const OTHER_ADS_ENABLED = true;
 
+/** Global Adsterra Popunder unit (separate from in-page 15+15 banner slots) */
+export const ADSTERRA_POPUNDER = {
+  enabled: true,
+  unitId: "32712984",
+  key: "f874fa6611d41f057c2045ba70ce3d2f",
+  scriptSrc: "https://abscloud.org/1/f874fa6611d41f057c2045ba70ce3d2f",
+} as const;
+
+/** Global Adsterra Social Bar unit (separate from 32712983 and 32712984) */
+export const ADSTERRA_SOCIAL_BAR = {
+  enabled: true,
+  unitId: "32712985",
+  key: "5c81ab4a863404e3af3f475510728eb2",
+  scriptSrc: "https://bauval.org/14/5c81ab4a863404e3af3f475510728eb2",
+} as const;
+
+/** Separate Adsterra Smartlink / Direct Link unit (32712986 — pure URL, no script/container ID) */
+export const ADSTERRA_SMARTLINK = {
+  enabled: true,
+  unitId: "32712986",
+  key: "addd528a9ca8a5bf2efc1c0a16bec0e6",
+  url: "https://araplhn.org/4/addd528a9ca8a5bf2efc1c0a16bec0e6",
+} as const;
+
 /** Show labeled preview boxes in UI when live ads are not yet enabled. */
 export const ADSENSE_PREVIEW_MODE = false;
 
@@ -34,6 +58,8 @@ export const GOOGLE_AD_SLOTS = {
 
 export interface AdsterraSlotConfig {
   type: "banner" | "native";
+  /** Adsterra numeric unit ID (e.g. "32712983") */
+  unitId?: string;
   /** Adsterra zone key (e.g. "abcd1234...") */
   key: string;
   /** Adsterra script URL from your Adsterra dashboard */
@@ -44,12 +70,14 @@ export interface AdsterraSlotConfig {
 
 const ADSTERRA_NATIVE: AdsterraSlotConfig = {
   type: "native",
+  unitId: "32712983",
   key: "74c012a7ba51ceb48c07df0ec8e9a4b6",
   scriptSrc: "https://bauval.org/21/74c012a7ba51ceb48c07df0ec8e9a4b6",
 };
 
 const ADSTERRA_BANNER_728X90: AdsterraSlotConfig = {
   type: "banner",
+  unitId: "32712987",
   key: "93da48ffe230f13b366eaae5b371de4f",
   scriptSrc: "https://bauval.org/22/93da48ffe230f13b366eaae5b371de4f",
   width: 728,
@@ -58,6 +86,7 @@ const ADSTERRA_BANNER_728X90: AdsterraSlotConfig = {
 
 const ADSTERRA_BANNER_300X250: AdsterraSlotConfig = {
   type: "banner",
+  unitId: "32712988",
   key: "c45f1edb0a192a05d70756f43f2d08e0",
   scriptSrc: "https://bauval.org/22/c45f1edb0a192a05d70756f43f2d08e0",
   width: 300,
