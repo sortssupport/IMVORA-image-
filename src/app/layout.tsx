@@ -8,8 +8,6 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AnalyticsTracker } from "@/components/shared/AnalyticsTracker";
 import { IssueReportWidget } from "@/components/shared/IssueReportWidget";
-import { AdsterraPopunder } from "@/components/ads/AdsterraPopunder";
-import { AdsterraSocialBar } from "@/components/ads/AdsterraSocialBar";
 import { ADSENSE_CLIENT_ID, ADSENSE_ENABLED } from "@/lib/ads-config";
 
 const geistSans = Geist({
@@ -123,8 +121,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             crossOrigin="anonymous"
           />
         )}
-        <AdsterraPopunder />
-        <AdsterraSocialBar />
       </body>
     </html>
   );

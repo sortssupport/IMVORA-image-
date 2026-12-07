@@ -14,7 +14,6 @@ import { Dropzone } from "./Dropzone";
 import { ToolCard } from "./ToolCard";
 import { ToolIcon } from "./ToolIcon";
 import { AdSlot } from "./ads/AdSlot";
-import { AdsterraSmartlink } from "./ads/AdsterraSmartlink";
 import { WaveDotsBackground } from "./WaveDotsBackground";
 
 export function DashboardHome() {
@@ -313,7 +312,6 @@ export function DashboardHome() {
       </section>
 
       <AdSlot slotKey="ALL_TOOLS_BOTTOM" />
-      <AdsterraSmartlink />
       <AdSlot slotKey="HOME_FOOTER" format="horizontal" />
     </div>
   );

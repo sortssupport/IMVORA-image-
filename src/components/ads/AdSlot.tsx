@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import {
   ADSENSE_CLIENT_ID,
   ADSENSE_ENABLED,
@@ -10,7 +10,6 @@ import {
   OTHER_AD_SLOTS,
   getAdProviderForSlot,
   type AdSlotKey,
-  type AdsterraSlotConfig,
   type GoogleAdSlotKey,
   type OtherAdSlotKey,
 } from "@/lib/ads-config";
@@ -26,124 +25,6 @@ interface AdSlotProps {
   format?: "auto" | "horizontal" | "rectangle";
   className?: string;
 }
-
-let adsterraBannerQueue: Promise<void> = Promise.resolve();
-
-function enqueueAdsterraBanner(
-  hostEl: HTMLElement,
-  config: AdsterraSlotConfig,
-  w: number,
-  h: number
-): void {
-  adsterraBannerQueue = adsterraBannerQueue.then(
-    () =>
-      new Promise<void>((resolve) => {
-        if (!hostEl.isConnected) {
-          resolve();
-          return;
-        }
-        hostEl.innerHTML = "";
-        (window as unknown as Record<string, unknown>).atOptions = {
-          key: config.key,
-          format: "iframe",
-          height: h,
-          width: w,
-          params: {},
-        };
-        const script = document.createElement("script");
-        script.setAttribute("data-cfasync", "false");
-        script.src = config.scriptSrc;
-        script.onload = () => resolve();
-        script.onerror = () => resolve();
-        hostEl.appendChild(script);
-      })
-  );
-}
-
-export const AdsterraSlot = memo(function AdsterraSlot({
-  slotKey,
-  config,
-  className = "",
-}: {
-  slotKey: OtherAdSlotKey;
-  config: AdsterraSlotConfig;
-  className?: string;
-}) {
-  const scriptHostRef = useRef<HTMLDivElement>(null);
-  const loadedKeyRef = useRef<string | null>(null);
-  const isClient = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false
-  );
-
-  const w = config.width ?? 728;
-  const h = config.height ?? 90;
-
-  useEffect(() => {
-    if (!isClient || !scriptHostRef.current) return;
-    if (loadedKeyRef.current === config.key) return;
-
-    if (config.type === "banner") {
-      loadedKeyRef.current = config.key;
-      enqueueAdsterraBanner(scriptHostRef.current, config, w, h);
-      return;
-    }
-
-    // Native banner: ensure container exists in DOM before injecting script, and prevent duplicates
-    const containerEl = document.getElementById(`container-${config.key}`);
-    if (!containerEl) return;
-
-    const existing = document.querySelector(
-      `script[data-adsterra-src="${config.scriptSrc}"]`
-    );
-    if (existing) {
-      loadedKeyRef.current = config.key;
-      return;
-    }
-
-    loadedKeyRef.current = config.key;
-    const script = document.createElement("script");
-    script.async = true;
-    script.setAttribute("fetchpriority", "high");
-    script.setAttribute("data-cfasync", "false");
-    script.setAttribute("data-adsterra-src", config.scriptSrc);
-    script.src = config.scriptSrc;
-    scriptHostRef.current.appendChild(script);
-  }, [isClient, config, w, h]);
-
-  if (config.type === "banner") {
-    return (
-      <aside
-        aria-label="Sponsored placement"
-        data-ad-provider="adsterra"
-        data-ad-unit-id={config.unitId}
-        data-ad-slot-key={slotKey}
-        className={`my-6 mx-auto flex w-full max-w-5xl justify-center overflow-hidden px-4 sm:px-6 lg:px-8 ${className}`}
-      >
-        <div
-          ref={scriptHostRef}
-          style={{ minHeight: `${h}px`, maxWidth: `${w}px` }}
-          className="flex w-full items-center justify-center overflow-hidden"
-        />
-      </aside>
-    );
-  }
-
-  return (
-    <aside
-      aria-label="Sponsored placement"
-      data-ad-provider="adsterra"
-      data-ad-unit-id={config.unitId}
-      data-ad-slot-key={slotKey}
-      className={`my-6 mx-auto w-full max-w-5xl overflow-hidden px-4 sm:px-6 lg:px-8 ${className}`}
-    >
-      <div ref={scriptHostRef} className="w-full min-h-[90px]">
-        <div id={`container-${config.key}`} className="w-full" />
-      </div>
-    </aside>
-  );
-});
 
 export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps) {
   const pushedRef = useRef(false);
@@ -193,10 +74,11 @@ export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps
 
   if (isLiveOther && otherConfig) {
     return (
-      <AdsterraSlot
-        slotKey={slotKey as OtherAdSlotKey}
-        config={otherConfig}
-        className={className}
+      <aside
+        aria-label="Sponsored placement"
+        data-ad-provider="other"
+        data-ad-slot-key={slotKey}
+        className={`my-6 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8 ${className}`}
       />
     );
   }
@@ -241,14 +123,14 @@ export function AdSlot({ slotKey, format = "auto", className = "" }: AdSlotProps
                 : "bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-500/20 dark:text-fuchsia-300"
             }`}
           >
-            {isGoogle ? `Google AdSense #${slotIndex}/15` : `Adsterra #${slotIndex}/15`}
+            {isGoogle ? `Google AdSense #${slotIndex}/15` : `Other Ad #${slotIndex}/15`}
           </span>
           <code className="rounded bg-white px-2 py-0.5 font-mono text-xs font-semibold text-slate-800 ring-1 ring-slate-200 dark:bg-zinc-800 dark:text-zinc-200 dark:ring-zinc-700">
             {slotKey}
           </code>
         </div>
         <p className="mt-1.5 text-xs text-slate-500 dark:text-zinc-400">
-          {isGoogle ? "Google AdSense" : "Adsterra"} ({format}) — configure in{" "}
+          {isGoogle ? "Google AdSense" : "Other Ad Network"} ({format}) — configure in{" "}
           <span className="font-mono">src/lib/ads-config.ts</span>
         </p>
       </div>
