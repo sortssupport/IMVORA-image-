@@ -100,7 +100,7 @@ export function IssueReportWidget() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Facing an issue? Send us a message"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full sorts-gradient px-4 py-3 text-xs font-bold text-white shadow-lg shadow-[#7828F5]/35 ring-2 ring-white/40 hover:scale-[1.03] active:scale-[0.98] transition-transform cursor-pointer"
+        className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2 rounded-full sorts-gradient px-4 py-3 text-xs font-bold text-white shadow-lg shadow-[#7828F5]/35 ring-2 ring-white/40 hover:scale-[1.03] active:scale-[0.98] transition-transform cursor-pointer"
       >
         <MessageSquareWarning className="h-4 w-4 shrink-0" />
         <span>Facing an issue?</span>

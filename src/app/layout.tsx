@@ -21,14 +21,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://immova.sortstoolstack.in"),
   title: {
     default: "IMVORA — Free, Private, Browser-Side Image Tools",
     template: "%s | IMVORA",
   },
   description:
-    "Compress, resize, crop, convert, watermark, and edit images instantly in your browser. 100% client-side processing with zero uploads, no account required, and complete privacy.",
+    "Compress images under 50 KB, resize, crop, convert JPG/PNG/WebP/AVIF, remove backgrounds, erase watermarks, and make passport photos 100% free in your browser.",
   keywords: [
     "image compressor",
+    "compress image under 50kb",
     "image resizer",
     "image cropper",
     "jpg to png",
@@ -38,14 +40,40 @@ export const metadata: Metadata = {
     "image to base64",
     "background remover",
     "image watermark",
+    "watermark remover",
     "passport photo maker",
     "privacy-first image tools",
+    "imvora",
   ],
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     title: "IMVORA — All Your Image Tools in One Place",
     description:
-      "Compress, resize, convert and edit images instantly. Free, secure and private — 100% browser-side.",
+      "Compress, resize, convert, remove backgrounds, and create passport photos instantly. Free, secure, and private — 100% browser-side.",
+    url: "https://immova.sortstoolstack.in",
+    siteName: "IMVORA",
+    locale: "en_US",
     type: "website",
+    images: ["/imvora-icon.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "IMVORA — Free Online Image Tools",
+    description:
+      "Compress, resize, convert, remove backgrounds, and make passport photos privately in your browser.",
+    images: ["/imvora-icon.png"],
   },
 };
 
