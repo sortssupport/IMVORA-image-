@@ -29,10 +29,13 @@ export const PAGE_ENTRIES: SitemapEntry[] = [
 /** Date the size-specific compressor pages (/compress-image-to-*) last changed. */
 export const COMPRESS_PAGES_LAST_UPDATED = "2026-12-07";
 
+/** Date the QR Code & Generators tool pages last changed. */
+export const GENERATORS_LAST_UPDATED = "2026-12-09";
+
 export const TOOL_ENTRIES: SitemapEntry[] = [
   ...TOOLS.map((tool) => ({
     url: `${BASE_URL}/${tool.slug}`,
-    lastmod: SITE_LAST_UPDATED,
+    lastmod: tool.category === "QR Code & Generators" ? GENERATORS_LAST_UPDATED : SITE_LAST_UPDATED,
   })),
   ...COMPRESS_LANDING_PAGES.map((page) => ({
     url: `${BASE_URL}/${page.slug}`,

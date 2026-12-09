@@ -16,7 +16,7 @@ import {
   getCompressLandingPage,
 } from "@/lib/compress-landing";
 
-const TOOL_AD_SLOTS: Record<ToolSlug, { top: AdSlotKey; afterResult?: AdSlotKey }> = {
+const TOOL_AD_SLOTS: Partial<Record<ToolSlug, { top: AdSlotKey; afterResult?: AdSlotKey }>> = {
   "image-compressor": { top: "COMPRESSOR_TOP", afterResult: "COMPRESSOR_AFTER_RESULT" },
   "image-resizer": { top: "RESIZER_TOP", afterResult: "RESIZER_AFTER_RESULT" },
   "image-cropper": { top: "CROPPER_TOP", afterResult: "CROPPER_AFTER_RESULT" },
@@ -129,6 +129,8 @@ async function ToolPageContent({
   );
 
   const seo = TOOL_SEO_CONTENT[tool.slug];
+  const adSlots = TOOL_AD_SLOTS[tool.slug];
+  const isImageTool = tool.category !== "QR Code & Generators";
   const toolUrl = `https://imvora.sortstoolstack.in/${tool.slug}`;
 
   const jsonLd = {
@@ -255,14 +257,12 @@ async function ToolPageContent({
         </div>
       </div>
 
-      <AdSlot slotKey={TOOL_AD_SLOTS[tool.slug].top} format="horizontal" />
+      {adSlots && <AdSlot slotKey={adSlots.top} format="horizontal" />}
 
       {/* Main Workspace */}
       <div className="w-full min-w-0">
         <ToolWorkspace slug={tool.slug} />
-        {TOOL_AD_SLOTS[tool.slug].afterResult && (
-          <AdSlot slotKey={TOOL_AD_SLOTS[tool.slug].afterResult!} />
-        )}
+        {adSlots?.afterResult && <AdSlot slotKey={adSlots.afterResult} />}
       </div>
 
       {tool.slug === "image-compressor" && (
@@ -315,7 +315,7 @@ async function ToolPageContent({
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl sorts-card p-5 space-y-2">
               <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
-                Supported Formats &amp; Limitations
+                {isImageTool ? "Supported Formats & Limitations" : "Features & Limitations"}
               </h3>
               <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
                 {seo.supportedFormats}
@@ -342,18 +342,25 @@ async function ToolPageContent({
                 100% Local Browser Processing
               </p>
               <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
-                Your images stay on your device. Nothing is uploaded to or stored on IMVORA servers.
-                Read our{" "}
+                {isImageTool
+                  ? "Your images stay on your device."
+                  : "Everything you enter stays on your device."}{" "}
+                Nothing is uploaded to or stored on IMVORA servers. Read our{" "}
                 <Link href="/privacy" className="underline font-semibold text-[#12D9F5]">
                   Privacy Policy
-                </Link>{" "}
-                or{" "}
-                <Link
-                  href={`/blog/${seo.relatedGuide.slug}`}
-                  className="underline font-semibold text-[#12D9F5]"
-                >
-                  {seo.relatedGuide.title}
                 </Link>
+                {seo.relatedGuide && (
+                  <>
+                    {" "}
+                    or{" "}
+                    <Link
+                      href={`/blog/${seo.relatedGuide.slug}`}
+                      className="underline font-semibold text-[#12D9F5]"
+                    >
+                      {seo.relatedGuide.title}
+                    </Link>
+                  </>
+                )}
                 .
               </p>
             </div>

@@ -302,6 +302,380 @@ export function ToolIllustration({ slug }: ToolIllustrationProps) {
             <circle cx="155" cy="40" r="1.5" fill="#E52BEA" />
           </g>
         )}
+
+        {slug === "qr-code-generator" && (
+          <g>
+            <rect x="24" y="10" width="100" height="100" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <rect x="54" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="72" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="102" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="80" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="88" width="8" height="8" fill="#12D9F5" />
+            <path d="M140 60 H168" stroke="#7828F5" strokeWidth="3" strokeLinecap="round" strokeDasharray="4 4" />
+            <rect x="174" y="28" width="44" height="64" rx="8" fill="#0D122B" stroke="#7828F5" strokeWidth="2" />
+            <text x="196" y="56" textAnchor="middle" fill="#12D9F5" fontSize="9" fontWeight="700" fontFamily="sans-serif">PNG</text>
+            <text x="196" y="72" textAnchor="middle" fill="#E52BEA" fontSize="9" fontWeight="700" fontFamily="sans-serif">SVG</text>
+          </g>
+        )}
+
+        {slug === "wifi-qr-generator" && (
+          <g>
+            <rect x="24" y="10" width="100" height="100" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <rect x="54" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="72" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="102" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="80" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="88" width="8" height="8" fill="#12D9F5" />
+            <g transform="translate(180 72)">
+              <path d="M-34 -14 A48 48 0 0 1 34 -14" stroke="#12D9F5" strokeWidth="5" strokeLinecap="round" fill="none" />
+              <path d="M-22 -2 A31 31 0 0 1 22 -2" stroke="#2563EB" strokeWidth="5" strokeLinecap="round" fill="none" />
+              <path d="M-10 10 A14 14 0 0 1 10 10" stroke="#7828F5" strokeWidth="5" strokeLinecap="round" fill="none" />
+              <circle cx="0" cy="22" r="5" fill="#E52BEA" />
+            </g>
+          </g>
+        )}
+
+        {slug === "whatsapp-qr-generator" && (
+          <g>
+            <rect x="24" y="10" width="100" height="100" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <rect x="54" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="72" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="102" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="80" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="88" width="8" height="8" fill="#12D9F5" />
+            <circle cx="182" cy="58" r="32" fill="#10B981" fillOpacity="0.18" stroke="#10B981" strokeWidth="3" />
+            <path d="M160 86 L166 70" stroke="#10B981" strokeWidth="3" strokeLinecap="round" />
+            <rect x="166" y="46" width="32" height="8" rx="4" fill="#34D399" />
+            <rect x="166" y="60" width="22" height="8" rx="4" fill="#34D399" fillOpacity="0.6" />
+          </g>
+        )}
+
+        {slug === "business-qr-generator" && (
+          <g>
+            <rect x="24" y="10" width="100" height="100" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <rect x="54" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="72" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="102" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="80" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="150" y="34" width="66" height="62" rx="4" fill="#0D122B" stroke="#7828F5" strokeWidth="2" />
+            <path d="M144 38 L183 18 L222 38" stroke="#12D9F5" strokeWidth="3" strokeLinejoin="round" fill="none" />
+            <rect x="160" y="46" width="12" height="12" rx="2" fill="#2563EB" />
+            <rect x="178" y="46" width="12" height="12" rx="2" fill="#2563EB" />
+            <rect x="196" y="46" width="12" height="12" rx="2" fill="#2563EB" />
+            <rect x="176" y="70" width="16" height="26" rx="2" fill="#E52BEA" fillOpacity="0.8" />
+          </g>
+        )}
+
+        {slug === "vcard-qr-generator" && (
+          <g>
+            <rect x="24" y="10" width="100" height="100" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <rect x="54" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="16" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="32" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="40" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="48" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="56" width="8" height="8" fill="#12D9F5" />
+            <rect x="38" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="62" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="64" width="8" height="8" fill="#12D9F5" />
+            <rect x="46" y="72" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="80" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="86" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="102" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="110" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="54" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="70" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="78" y="96" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="94" y="16" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="102" y="24" width="8" height="8" fill="#12D9F5" />
+            <rect x="30" y="80" width="24" height="24" rx="2" fill="none" stroke="#12D9F5" strokeWidth="2.5" />
+            <rect x="38" y="88" width="8" height="8" fill="#12D9F5" />
+            <rect x="140" y="28" width="82" height="64" rx="8" fill="#0D122B" stroke="#7828F5" strokeWidth="2" />
+            <circle cx="162" cy="52" r="10" fill={`url(#grad-${slug})`} />
+            <path d="M148 80 Q162 64 176 80" fill="#2563EB" />
+            <rect x="182" y="44" width="30" height="6" rx="3" fill="#12D9F5" />
+            <rect x="182" y="56" width="24" height="5" rx="2.5" fill="#AAB4D0" fillOpacity="0.6" />
+            <rect x="182" y="66" width="28" height="5" rx="2.5" fill="#AAB4D0" fillOpacity="0.6" />
+          </g>
+        )}
+
+        {slug === "barcode-generator" && (
+          <g>
+            <rect x="30" y="18" width="180" height="84" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            {[0,4,7,13,16,22,25,28,34,40,43,49,52,58,61,67,73,76,82,85,91,97,100,106,112,115,121,127,130,136].map((x, i) => (
+              <rect key={x} x={48 + x} y="30" width={i % 3 === 0 ? 3 : 1.6} height="48" fill={i % 2 ? "#12D9F5" : "#7828F5"} />
+            ))}
+            <text x="120" y="92" textAnchor="middle" fill="#AAB4D0" fontSize="9" fontFamily="monospace" letterSpacing="2">5 901234 123457</text>
+          </g>
+        )}
+
+        {slug === "password-generator" && (
+          <g>
+            <rect x="34" y="36" width="172" height="48" rx="12" fill="#0D122B" stroke="#7828F5" strokeWidth="2" />
+            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => (
+              <circle key={i} cx={58 + i * 14} cy="60" r="4.5" fill={i % 3 === 0 ? "#E52BEA" : i % 3 === 1 ? "#12D9F5" : "#7828F5"} />
+            ))}
+            <rect x="196" y="48" width="2" height="24" fill="#12D9F5" />
+            <path d="M120 14 L138 20 V32 C138 40 120 46 120 46 C120 46 102 40 102 32 V20 Z" fill="#10B981" fillOpacity="0.2" stroke="#10B981" strokeWidth="2" transform="translate(0 -6) scale(1)" />
+            <rect x="34" y="94" width="172" height="6" rx="3" fill="#252B48" />
+            <rect x="34" y="94" width="140" height="6" rx="3" fill="#10B981" />
+          </g>
+        )}
+
+        {slug === "random-number-generator" && (
+          <g>
+            <g transform="rotate(-12 80 60)">
+              <rect x="44" y="26" width="68" height="68" rx="14" fill="#0D122B" stroke="#7828F5" strokeWidth="2.5" />
+              <circle cx="62" cy="44" r="6" fill="#12D9F5" /><circle cx="94" cy="44" r="6" fill="#12D9F5" />
+              <circle cx="78" cy="60" r="6" fill="#E52BEA" />
+              <circle cx="62" cy="76" r="6" fill="#12D9F5" /><circle cx="94" cy="76" r="6" fill="#12D9F5" />
+            </g>
+            <text x="176" y="72" textAnchor="middle" fontSize="40" fontWeight="800" fontFamily="sans-serif" fill={`url(#grad-${slug})`}>42</text>
+            <text x="150" y="30" fill="#AAB4D0" fontSize="11" fontFamily="monospace">7</text>
+            <text x="206" y="98" fill="#AAB4D0" fontSize="11" fontFamily="monospace">19</text>
+          </g>
+        )}
+
+        {slug === "random-name-picker" && (
+          <g>
+            <rect x="28" y="16" width="90" height="88" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            {["Asha", "Rahul", "Priya", "Chen", "Sara"].map((n, i) => (
+              <text key={n} x="42" y={34 + i * 16} fill={i === 2 ? "#12D9F5" : "#AAB4D0"} fontSize="10" fontWeight={i === 2 ? 700 : 400} fontFamily="sans-serif">{n}</text>
+            ))}
+            <path d="M126 60 H150" stroke="#7828F5" strokeWidth="3" strokeLinecap="round" />
+            <path d="M146 54 L152 60 L146 66" stroke="#7828F5" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M172 34 H204 V50 C204 62 196 70 188 70 C180 70 172 62 172 50 Z" fill="#F59E0B" fillOpacity="0.25" stroke="#F59E0B" strokeWidth="2.5" />
+            <rect x="184" y="70" width="8" height="12" fill="#F59E0B" />
+            <rect x="176" y="82" width="24" height="6" rx="2" fill="#F59E0B" />
+            <text x="188" y="104" textAnchor="middle" fill="#12D9F5" fontSize="10" fontWeight="700" fontFamily="sans-serif">Priya</text>
+          </g>
+        )}
+
+        {slug === "lorem-ipsum-generator" && (
+          <g>
+            <rect x="40" y="14" width="160" height="92" rx="10" fill="#0D122B" stroke="#252B48" strokeWidth="2" />
+            <text x="56" y="38" fill="#F8FAFC" fontSize="13" fontWeight="700" fontFamily="serif" fontStyle="italic">Lorem ipsum</text>
+            {[52, 64, 76, 88].map((y, i) => (
+              <rect key={y} x="56" y={y} width={[128, 112, 124, 74][i]} height="5" rx="2.5" fill={i === 3 ? "#7828F5" : "#AAB4D0"} fillOpacity={i === 3 ? 0.9 : 0.45} />
+            ))}
+            <rect x="134" y="86" width="2" height="10" fill="#12D9F5" />
+          </g>
+        )}
       </svg>
     </div>
   );

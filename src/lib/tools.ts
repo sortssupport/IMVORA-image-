@@ -3,7 +3,8 @@ export type ToolCategory =
   | "Image Conversion"
   | "Image Editing"
   | "Image Utilities"
-  | "Background Editing";
+  | "Background Editing"
+  | "QR Code & Generators";
 
 export const TOOL_CATEGORIES: ToolCategory[] = [
   "Image Compression",
@@ -11,6 +12,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   "Image Editing",
   "Image Utilities",
   "Background Editing",
+  "QR Code & Generators",
 ];
 
 export type ToolSlug =
@@ -25,7 +27,17 @@ export type ToolSlug =
   | "background-remover"
   | "image-watermark"
   | "passport-photo-maker"
-  | "watermark-remover";
+  | "watermark-remover"
+  | "qr-code-generator"
+  | "wifi-qr-generator"
+  | "whatsapp-qr-generator"
+  | "business-qr-generator"
+  | "vcard-qr-generator"
+  | "barcode-generator"
+  | "password-generator"
+  | "random-number-generator"
+  | "random-name-picker"
+  | "lorem-ipsum-generator";
 
 export interface ImageTool {
   slug: ToolSlug;
@@ -178,6 +190,116 @@ export const TOOLS: ImageTool[] = [
       "date stamp",
       "clean photo",
     ],
+  },
+  {
+    slug: "qr-code-generator",
+    name: "QR Code Generator",
+    description:
+      "Turn any link or text into a QR code with custom colours. Download PNG or SVG.",
+    category: "QR Code & Generators",
+    icon: "QrCode",
+    accent: "from-sky-500 to-indigo-500",
+    supportsBatch: false,
+    keywords: ["qr code", "qr generator", "url to qr", "link qr", "qr code maker", "svg qr"],
+  },
+  {
+    slug: "wifi-qr-generator",
+    name: "Wi-Fi QR Generator",
+    description:
+      "Let guests join your Wi-Fi by scanning a QR code. No typing passwords.",
+    category: "QR Code & Generators",
+    icon: "Wifi",
+    accent: "from-cyan-500 to-blue-500",
+    supportsBatch: false,
+    keywords: ["wifi qr", "wifi password qr", "guest wifi", "network qr", "ssid"],
+  },
+  {
+    slug: "whatsapp-qr-generator",
+    name: "WhatsApp QR Generator",
+    description:
+      "Create a QR code that opens a WhatsApp chat with your number and message.",
+    category: "QR Code & Generators",
+    icon: "MessageCircle",
+    accent: "from-emerald-500 to-green-600",
+    supportsBatch: false,
+    keywords: ["whatsapp qr", "whatsapp link", "wa.me", "chat qr", "business whatsapp"],
+  },
+  {
+    slug: "business-qr-generator",
+    name: "Business QR Generator",
+    description:
+      "Share your business name, phone, email, address and website in one QR code.",
+    category: "QR Code & Generators",
+    icon: "Building2",
+    accent: "from-indigo-500 to-violet-500",
+    supportsBatch: false,
+    keywords: ["business qr", "shop qr", "business card qr", "contact qr", "company qr"],
+  },
+  {
+    slug: "vcard-qr-generator",
+    name: "vCard QR Generator",
+    description:
+      "Make a contact QR code that saves your details to any phone in one tap.",
+    category: "QR Code & Generators",
+    icon: "Contact",
+    accent: "from-violet-500 to-fuchsia-500",
+    supportsBatch: false,
+    keywords: ["vcard qr", "contact qr", "digital business card", "vcf", "save contact"],
+  },
+  {
+    slug: "barcode-generator",
+    name: "Barcode Generator",
+    description:
+      "Create Code 128, EAN-13, UPC-A, Code 39 and ITF barcodes. Download PNG or SVG.",
+    category: "QR Code & Generators",
+    icon: "Barcode",
+    accent: "from-slate-500 to-slate-700",
+    supportsBatch: false,
+    keywords: ["barcode", "code 128", "ean-13", "upc", "code 39", "itf", "label"],
+  },
+  {
+    slug: "password-generator",
+    name: "Password Generator",
+    description:
+      "Generate strong, random passwords on your device. Nothing is sent or saved.",
+    category: "QR Code & Generators",
+    icon: "KeyRound",
+    accent: "from-rose-500 to-orange-500",
+    supportsBatch: false,
+    keywords: ["password generator", "strong password", "random password", "secure password", "passphrase"],
+  },
+  {
+    slug: "random-number-generator",
+    name: "Random Number Generator",
+    description:
+      "Pick random numbers in any range, with or without duplicates.",
+    category: "QR Code & Generators",
+    icon: "Dices",
+    accent: "from-amber-500 to-orange-500",
+    supportsBatch: false,
+    keywords: ["random number", "rng", "number picker", "lottery numbers", "dice"],
+  },
+  {
+    slug: "random-name-picker",
+    name: "Random Name Picker",
+    description:
+      "Paste a list of names and draw one or more fair, random winners.",
+    category: "QR Code & Generators",
+    icon: "Shuffle",
+    accent: "from-pink-500 to-rose-500",
+    supportsBatch: false,
+    keywords: ["name picker", "random name", "giveaway winner", "raffle", "draw names", "wheel"],
+  },
+  {
+    slug: "lorem-ipsum-generator",
+    name: "Lorem Ipsum Generator",
+    description:
+      "Generate placeholder paragraphs, sentences or words as text or HTML.",
+    category: "QR Code & Generators",
+    icon: "Type",
+    accent: "from-teal-500 to-cyan-600",
+    supportsBatch: false,
+    keywords: ["lorem ipsum", "placeholder text", "dummy text", "filler text"],
   },
 ];
 

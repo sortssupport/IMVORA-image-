@@ -180,7 +180,7 @@ export function DashboardHome() {
               Popular Image Tools
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-zinc-400">
-              Choose a tool to compress, convert, crop, or enhance your images locally.
+              Compress, convert, crop and enhance images, or create QR codes, barcodes and passwords, all locally.
             </p>
           </div>
 
@@ -378,7 +378,7 @@ export function DashboardHome() {
               Why Choose IMVORA Online Image Tools?
             </h2>
             <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
-              IMVORA (by SORTS ToolStack) brings 12 fast, browser-based image utilities into one
+              IMVORA (by SORTS ToolStack) brings {TOOLS.length} fast, browser-based tools into one
               clean workspace. Whether you need to compress an image under 50 KB for an exam form,
               resize photos to exact pixel dimensions, convert between JPG, PNG, WebP, and AVIF,
               remove a photo background, erase a watermark, or prepare a compliant passport photo,
@@ -392,7 +392,7 @@ export function DashboardHome() {
                 100% Browser-Side Privacy
               </h3>
               <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
-                All 12 tools process images on your own device using HTML5 Canvas, Web Workers, and
+                All {TOOLS.length} tools process your images and data on your own device using HTML5 Canvas, Web Workers, and
                 local WebAssembly. Your photos are never uploaded to or stored on any external server.
               </p>
             </div>

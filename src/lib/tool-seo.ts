@@ -1,4 +1,5 @@
 import type { ToolSlug } from "@/lib/tools";
+import { GENERATOR_SEO_CONTENT, type GeneratorSlug } from "@/lib/generator-seo";
 
 export interface ToolSeoContent {
   seoTitle: string;
@@ -9,10 +10,11 @@ export interface ToolSeoContent {
   limitations: string;
   useCases: string[];
   faqs: { question: string; answer: string }[];
-  relatedGuide: { slug: string; title: string };
+  /** Optional blog guide linked from the tool page. */
+  relatedGuide?: { slug: string; title: string };
 }
 
-export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoContent> = {
+const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoContent> = {
   "image-compressor": {
     seoTitle: "Image Compressor – Compress JPG, PNG & WebP Online Free",
     seoDescription:
@@ -630,3 +632,7 @@ export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoContent> = {
   },
 };
 
+export const TOOL_SEO_CONTENT: Record<ToolSlug, ToolSeoContent> = {
+  ...IMAGE_TOOL_SEO_CONTENT,
+  ...GENERATOR_SEO_CONTENT,
+};

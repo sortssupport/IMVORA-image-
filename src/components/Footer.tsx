@@ -21,6 +21,15 @@ const CONVERTER_LINKS = [
   { href: "/image-watermark", label: "Image Watermark" },
 ];
 
+const GENERATOR_LINKS = [
+  { href: "/qr-code-generator", label: "QR Code Generator" },
+  { href: "/wifi-qr-generator", label: "Wi-Fi QR Generator" },
+  { href: "/whatsapp-qr-generator", label: "WhatsApp QR Generator" },
+  { href: "/barcode-generator", label: "Barcode Generator" },
+  { href: "/password-generator", label: "Password Generator" },
+  { href: "/random-name-picker", label: "Random Name Picker" },
+];
+
 const COMPANY_LINKS = [
   { href: "/blog", label: "Image Guides" },
   { href: "/about", label: "About" },
@@ -36,7 +45,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Brand Column */}
-          <div className="md:col-span-4 space-y-4">
+          <div className="md:col-span-3 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/sorts-logo.png" alt="IMVORA" className="h-14 w-14 object-contain" />
@@ -49,13 +58,13 @@ export function Footer() {
             </Link>
 
             <p className="text-sm text-slate-600 dark:text-[#AAB4D0] max-w-sm leading-relaxed">
-              Fast, private image tools that run directly in your browser. Compress, convert, crop,
-              and clean photos with zero server uploads.
+              Fast, private image tools and generators that run directly in your browser. Compress,
+              convert and edit photos, or make QR codes and barcodes, with zero server uploads.
             </p>
           </div>
 
           {/* Popular Tools */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-[#F8FAFC] mb-4">
               Popular Tools
             </h3>
@@ -74,12 +83,31 @@ export function Footer() {
           </div>
 
           {/* Converters & Utilities */}
-          <div className="md:col-span-3">
+          <div className="md:col-span-2">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-[#F8FAFC] mb-4">
               Converters &amp; Utilities
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-600 dark:text-[#AAB4D0]">
               {CONVERTER_LINKS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="hover:text-[#7828F5] dark:hover:text-[#12D9F5] transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* QR Code & Generators */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-[#F8FAFC] mb-4">
+              QR Code &amp; Generators
+            </h3>
+            <ul className="space-y-2.5 text-sm text-slate-600 dark:text-[#AAB4D0]">
+              {GENERATOR_LINKS.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}

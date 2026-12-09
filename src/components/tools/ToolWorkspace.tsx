@@ -61,6 +61,47 @@ const WatermarkRemoverTool = dynamic(
   { loading: () => <ToolSkeleton /> }
 );
 
+const QrCodeGeneratorTool = dynamic(
+  () => import("./generators/QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const WifiQrGeneratorTool = dynamic(
+  () => import("./generators/WifiQrGeneratorTool").then((m) => m.WifiQrGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const WhatsAppQrGeneratorTool = dynamic(
+  () => import("./generators/WhatsAppQrGeneratorTool").then((m) => m.WhatsAppQrGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const BusinessQrGeneratorTool = dynamic(
+  () => import("./generators/BusinessQrGeneratorTool").then((m) => m.BusinessQrGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const VCardQrGeneratorTool = dynamic(
+  () => import("./generators/VCardQrGeneratorTool").then((m) => m.VCardQrGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const BarcodeGeneratorTool = dynamic(
+  () => import("./generators/BarcodeGeneratorTool").then((m) => m.BarcodeGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const PasswordGeneratorTool = dynamic(
+  () => import("./generators/PasswordGeneratorTool").then((m) => m.PasswordGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const RandomNumberGeneratorTool = dynamic(
+  () => import("./generators/RandomNumberGeneratorTool").then((m) => m.RandomNumberGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const RandomNamePickerTool = dynamic(
+  () => import("./generators/RandomNamePickerTool").then((m) => m.RandomNamePickerTool),
+  { loading: () => <ToolSkeleton /> }
+);
+const LoremIpsumGeneratorTool = dynamic(
+  () => import("./generators/LoremIpsumGeneratorTool").then((m) => m.LoremIpsumGeneratorTool),
+  { loading: () => <ToolSkeleton /> }
+);
+
 export function ToolWorkspace({
   slug,
   initialTargetKb,
@@ -94,6 +135,26 @@ export function ToolWorkspace({
       return <PassportPhotoMakerTool />;
     case "watermark-remover":
       return <WatermarkRemoverTool />;
+    case "qr-code-generator":
+      return <QrCodeGeneratorTool />;
+    case "wifi-qr-generator":
+      return <WifiQrGeneratorTool />;
+    case "whatsapp-qr-generator":
+      return <WhatsAppQrGeneratorTool />;
+    case "business-qr-generator":
+      return <BusinessQrGeneratorTool />;
+    case "vcard-qr-generator":
+      return <VCardQrGeneratorTool />;
+    case "barcode-generator":
+      return <BarcodeGeneratorTool />;
+    case "password-generator":
+      return <PasswordGeneratorTool />;
+    case "random-number-generator":
+      return <RandomNumberGeneratorTool />;
+    case "random-name-picker":
+      return <RandomNamePickerTool />;
+    case "lorem-ipsum-generator":
+      return <LoremIpsumGeneratorTool />;
     default:
       return null;
   }

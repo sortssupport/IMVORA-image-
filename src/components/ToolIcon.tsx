@@ -12,6 +12,16 @@ import {
   UserSquare2,
   Wand2,
   Wrench,
+  QrCode,
+  Wifi,
+  MessageCircle,
+  Building2,
+  Contact,
+  Barcode,
+  KeyRound,
+  Dices,
+  Shuffle,
+  Type,
 } from "lucide-react";
 
 interface ToolIconProps {
@@ -45,6 +55,26 @@ export function ToolIcon({ name, className = "w-5 h-5" }: ToolIconProps) {
       return <UserSquare2 className={className} />;
     case "Wand2":
       return <Wand2 className={className} />;
+    case "QrCode":
+      return <QrCode className={className} />;
+    case "Wifi":
+      return <Wifi className={className} />;
+    case "MessageCircle":
+      return <MessageCircle className={className} />;
+    case "Building2":
+      return <Building2 className={className} />;
+    case "Contact":
+      return <Contact className={className} />;
+    case "Barcode":
+      return <Barcode className={className} />;
+    case "KeyRound":
+      return <KeyRound className={className} />;
+    case "Dices":
+      return <Dices className={className} />;
+    case "Shuffle":
+      return <Shuffle className={className} />;
+    case "Type":
+      return <Type className={className} />;
     default:
       return <Wrench className={className} />;
   }
