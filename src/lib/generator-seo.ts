@@ -13,7 +13,7 @@ export type GeneratorSlug =
   | "lorem-ipsum-generator";
 
 const QR_FORMATS =
-  "Output: PNG at 256, 512, 1024 or 2048 px, and scalable SVG for print. Custom QR and background colours, adjustable quiet zone, and four error-correction levels (L, M, Q, H).";
+  "Output: PNG at 256, 512, 1024 or 2048 px, and scalable SVG for print. Custom QR and background colours, adjustable quiet zone, four error-correction levels (L, M, Q, H), and an optional logo in the centre (PNG, JPG, WebP, SVG or GIF).";
 
 const LOCAL_FAQ = {
   question: "Is my information uploaded or saved?",

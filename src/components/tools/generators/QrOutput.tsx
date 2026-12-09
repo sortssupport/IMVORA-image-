@@ -1,21 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Download, Loader2, QrCode, RotateCcw } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Download, ImagePlus, Loader2, QrCode, RotateCcw, X } from "lucide-react";
 import { downloadBlob } from "@/lib/image-processing";
 import { qrColorWarning, type ValidationResult } from "@/lib/generators/qr-payloads";
 import {
   DEFAULT_QR_STYLE,
   EC_LEVELS,
+  LOGO_SCALE,
+  prepareLogo,
   qrErrorMessage,
   renderQrPng,
   renderQrSvg,
   type EcLevel,
+  type QrLogo,
   type QrStyle,
 } from "@/lib/generators/qr-render";
-import { ColorField, CopyButton, Field, InlineError, InlineNote, Panel, SecondaryButton, inputClass } from "./ui";
+import { ColorField, CopyButton, Field, InlineError, InlineNote, Panel, SecondaryButton, Toggle, inputClass } from "./ui";
 
 const PNG_SIZES = [256, 512, 1024, 2048];
+const LOGO_TYPES = "image/png,image/jpeg,image/webp,image/svg+xml,image/gif";
+const LOGO_MAX_BYTES = 5 * 1024 * 1024;
 
 interface QrOutputProps {
   /** null means the form is still empty: show a placeholder, not an error. */
@@ -31,6 +36,10 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
   const [svg, setSvg] = useState<string | null>(null);
   const [renderError, setRenderError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [logo, setLogo] = useState<QrLogo | null>(null);
+  const [logoError, setLogoError] = useState<string | null>(null);
+  const [logoNote, setLogoNote] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const payload = result?.ok ? result.payload : null;
 
@@ -43,7 +52,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
     let cancelled = false;
     const t = setTimeout(async () => {
       try {
-        const out = await renderQrSvg(payload, style);
+        const out = await renderQrSvg(payload, style, logo);
         if (!cancelled) {
           setSvg(out);
           setRenderError(null);
@@ -59,9 +68,49 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
       cancelled = true;
       clearTimeout(t);
     };
-  }, [payload, style]);
+  }, [payload, style, logo]);
 
   const update = (patch: Partial<QrStyle>) => setStyle((s) => ({ ...s, ...patch }));
+
+  const onLogoFile = async (file: File | undefined) => {
+    if (fileRef.current) fileRef.current.value = "";
+    if (!file) return;
+    setLogoError(null);
+    if (!/^image\/(png|jpeg|webp|svg\+xml|gif)$/.test(file.type)) {
+      setLogoError("Use a PNG, JPG, WebP, SVG or GIF image for the logo.");
+      return;
+    }
+    if (file.size > LOGO_MAX_BYTES) {
+      setLogoError("That image is over 5 MB. Use a smaller logo file.");
+      return;
+    }
+    try {
+      const prepared = await prepareLogo(file);
+      setLogo((prev) => ({ ...prepared, scale: prev?.scale ?? LOGO_SCALE.default, backing: prev?.backing ?? true }));
+      // A logo hides part of the code, so give it the most error correction.
+      if (style.ecLevel !== "H") {
+        update({ ecLevel: "H" });
+        setLogoNote("Error correction was set to High (30%) so the code still scans with a logo in the middle.");
+      } else {
+        setLogoNote(null);
+      }
+    } catch {
+      setLogoError("Could not read that image. Try another file.");
+    }
+  };
+
+  const removeLogo = () => {
+    setLogo(null);
+    setLogoNote(null);
+    setLogoError(null);
+  };
+
+  const logoRisk =
+    logo && style.ecLevel !== "H"
+      ? "With a logo, keep error correction on High (30%). Lower levels may not scan."
+      : logo && logo.scale > 0.25
+        ? "A large logo hides more of the code. Test-scan it before printing."
+        : null;
   const colorWarning = qrColorWarning(style.foreground, style.background);
   const ready = Boolean(payload && svg && !renderError);
 
@@ -69,7 +118,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
     if (!payload) return;
     setBusy(true);
     try {
-      downloadBlob(await renderQrPng(payload, style, pngSize), `${fileBase}-${pngSize}px.png`);
+      downloadBlob(await renderQrPng(payload, style, pngSize, logo), `${fileBase}-${pngSize}px.png`);
     } catch (err) {
       setRenderError(qrErrorMessage(err));
     } finally {
@@ -106,6 +155,69 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
 
       <InlineError message={result && !result.ok ? result.error : renderError} />
       {ready && <InlineNote message={colorWarning} />}
+
+      <div className="space-y-3 rounded-xl border border-[var(--border)] p-3">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] bg-white">
+              {logo ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={logo.src} alt="Uploaded logo" className="max-h-full max-w-full object-contain" />
+              ) : (
+                <ImagePlus className="h-5 w-5 text-slate-400" aria-hidden="true" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <p className="text-sm font-semibold text-slate-800 dark:text-white">Logo in the centre</p>
+              <p className="text-xs text-slate-500 dark:text-[#AAB4D0]">{logo ? "Shown in the preview and both downloads." : "Optional. PNG, JPG, WebP, SVG or GIF, up to 5 MB."}</p>
+            </div>
+          </div>
+          <div className="flex shrink-0 gap-2">
+            <input
+              ref={fileRef}
+              id={`${fileBase}-logo`}
+              type="file"
+              accept={LOGO_TYPES}
+              className="sr-only"
+              onChange={(e) => onLogoFile(e.target.files?.[0])}
+            />
+            <SecondaryButton onClick={() => fileRef.current?.click()}>
+              <ImagePlus className="h-3.5 w-3.5" />
+              {logo ? "Change" : "Add logo"}
+            </SecondaryButton>
+            {logo && (
+              <SecondaryButton onClick={removeLogo}>
+                <X className="h-3.5 w-3.5" />
+                Remove
+              </SecondaryButton>
+            )}
+          </div>
+        </div>
+        {logo && (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
+            <Field label={`Logo size: ${Math.round(logo.scale * 100)}%`} htmlFor={`${fileBase}-logo-size`}>
+              <input
+                id={`${fileBase}-logo-size`}
+                type="range"
+                min={LOGO_SCALE.min}
+                max={LOGO_SCALE.max}
+                step={LOGO_SCALE.step}
+                value={logo.scale}
+                onChange={(e) => setLogo({ ...logo, scale: Number(e.target.value) })}
+                className="w-full accent-[#7828F5]"
+              />
+            </Field>
+            <Toggle
+              id={`${fileBase}-logo-backing`}
+              label="Background behind logo"
+              checked={logo.backing}
+              onChange={(v) => setLogo({ ...logo, backing: v })}
+            />
+          </div>
+        )}
+        <InlineError message={logoError} />
+        <InlineNote message={logoRisk ?? logoNote} />
+      </div>
 
       <div className="grid grid-cols-2 gap-3">
         <ColorField id={`${fileBase}-fg`} label="QR colour" value={style.foreground} onChange={(v) => update({ foreground: v })} />
@@ -173,7 +285,12 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
       </div>
       <div className="flex flex-wrap gap-2">
         <CopyButton text={payload ?? ""} label="Copy encoded text" disabled={!payload} />
-        <SecondaryButton onClick={() => setStyle({ ...DEFAULT_QR_STYLE, ecLevel: defaultEcLevel })}>
+        <SecondaryButton
+          onClick={() => {
+            setStyle({ ...DEFAULT_QR_STYLE, ecLevel: logo ? "H" : defaultEcLevel });
+            if (logo) setLogo({ ...logo, scale: LOGO_SCALE.default, backing: true });
+          }}
+        >
           <RotateCcw className="h-3.5 w-3.5" />
           Reset style
         </SecondaryButton>
