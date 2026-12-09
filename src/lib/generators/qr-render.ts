@@ -54,7 +54,8 @@ export interface QrLogo {
   backing: boolean;
 }
 
-export const LOGO_SCALE = { min: 0.1, max: 0.3, step: 0.01, default: 0.2 } as const;
+/** max 0.32: tested to scan at High error correction for every QR type, with or without the backing plate. */
+export const LOGO_SCALE = { min: 0.1, max: 0.32, step: 0.01, default: 0.24 } as const;
 
 interface Box {
   x: number;
@@ -157,26 +158,93 @@ export function qrErrorMessage(err: unknown): string {
 }
 
 /**
- * Read an uploaded logo and turn it into a PNG data URL no larger than `max` px,
- * so huge photos stay light and SVG logos become a plain image (no scripts, no external refs).
+ * Find the part of an image that is not empty border: transparent edges, or edges in the
+ * same solid colour as all four corners (e.g. a round logo saved on a black rectangle).
+ * Returns null when there is nothing worth trimming.
  */
-export async function prepareLogo(file: File, max = 512): Promise<Pick<QrLogo, "src" | "width" | "height">> {
+export function contentBounds(data: Uint8ClampedArray, w: number, h: number, tolerance = 48) {
+  const at = (x: number, y: number) => (y * w + x) * 4;
+  const corners = [at(0, 0), at(w - 1, 0), at(0, h - 1), at(w - 1, h - 1)];
+  const transparent = corners.every((i) => data[i + 3] < 16);
+  const ref = corners[0];
+  const sameColour = corners.every(
+    (i) =>
+      data[i + 3] > 240 &&
+      Math.abs(data[i] - data[ref]) + Math.abs(data[i + 1] - data[ref + 1]) + Math.abs(data[i + 2] - data[ref + 2]) < tolerance,
+  );
+  if (!transparent && !sameColour) return null;
+  const isBorder = (i: number) =>
+    transparent
+      ? data[i + 3] < 16
+      : data[i + 3] > 240 &&
+        Math.abs(data[i] - data[ref]) + Math.abs(data[i + 1] - data[ref + 1]) + Math.abs(data[i + 2] - data[ref + 2]) < tolerance;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      if (!isBorder(at(x, y))) {
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+  if (maxX < 0) return null; // the whole image is one colour
+  const pad = Math.round(Math.max(maxX - minX, maxY - minY) * 0.03);
+  const box = {
+    x: Math.max(0, minX - pad),
+    y: Math.max(0, minY - pad),
+    w: Math.min(w, maxX + pad + 1) - Math.max(0, minX - pad),
+    h: Math.min(h, maxY + pad + 1) - Math.max(0, minY - pad),
+  };
+  // Not worth it if it saves almost nothing, or leaves a sliver (likely a mistake).
+  if (box.w * box.h > w * h * 0.92 || box.w < w * 0.05 || box.h < h * 0.05) return null;
+  return box;
+}
+
+/**
+ * Read an uploaded logo and turn it into a PNG data URL no larger than `max` px, so huge
+ * photos stay light and SVG logos become a plain image (no scripts, no external refs).
+ * With `trim`, empty borders are cut away so the logo itself fills the centre of the code.
+ */
+export async function prepareLogo(file: File, trim = true, max = 512): Promise<Pick<QrLogo, "src" | "width" | "height"> & { trimmed: boolean }> {
   const url = URL.createObjectURL(file);
   try {
     const img = await loadImage(url);
-    let w = img.naturalWidth || max;
-    let h = img.naturalHeight || max;
-    const k = Math.min(1, max / Math.max(w, h));
-    w = Math.max(1, Math.round(w * k));
-    h = Math.max(1, Math.round(h * k));
+    // Work on a copy of at most 1024 px so trimming large photos stays fast.
+    let sw = img.naturalWidth || max;
+    let sh = img.naturalHeight || max;
+    const k0 = Math.min(1, 1024 / Math.max(sw, sh));
+    sw = Math.max(1, Math.round(sw * k0));
+    sh = Math.max(1, Math.round(sh * k0));
+    const work = document.createElement("canvas");
+    work.width = sw;
+    work.height = sh;
+    const wctx = work.getContext("2d", { willReadFrequently: true });
+    if (!wctx) throw new Error("Canvas is not available.");
+    wctx.drawImage(img, 0, 0, sw, sh);
+
+    let crop = { x: 0, y: 0, w: sw, h: sh };
+    let trimmed = false;
+    if (trim) {
+      const b = contentBounds(wctx.getImageData(0, 0, sw, sh).data, sw, sh);
+      if (b) {
+        crop = b;
+        trimmed = true;
+      }
+    }
+
+    const k = Math.min(1, max / Math.max(crop.w, crop.h));
+    const w = Math.max(1, Math.round(crop.w * k));
+    const h = Math.max(1, Math.round(crop.h * k));
     const canvas = document.createElement("canvas");
     canvas.width = w;
     canvas.height = h;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas is not available.");
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(img, 0, 0, w, h);
-    return { src: canvas.toDataURL("image/png"), width: w, height: h };
+    ctx.drawImage(work, crop.x, crop.y, crop.w, crop.h, 0, 0, w, h);
+    return { src: canvas.toDataURL("image/png"), width: w, height: h, trimmed };
   } finally {
     URL.revokeObjectURL(url);
   }

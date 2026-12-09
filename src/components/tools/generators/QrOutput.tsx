@@ -40,6 +40,9 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
   const [logoError, setLogoError] = useState<string | null>(null);
   const [logoNote, setLogoNote] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [trimLogo, setTrimLogo] = useState(true);
+  const [logoTrimmed, setLogoTrimmed] = useState(false);
 
   const payload = result?.ok ? result.payload : null;
 
@@ -72,6 +75,29 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
 
   const update = (patch: Partial<QrStyle>) => setStyle((s) => ({ ...s, ...patch }));
 
+  const loadLogo = async (file: File, trim: boolean) => {
+    const prepared = await prepareLogo(file, trim);
+    setLogoTrimmed(prepared.trimmed);
+    setLogo((prev) => ({
+      src: prepared.src,
+      width: prepared.width,
+      height: prepared.height,
+      scale: prev?.scale ?? LOGO_SCALE.default,
+      backing: prev?.backing ?? true,
+    }));
+  };
+
+  const onTrimChange = async (v: boolean) => {
+    setTrimLogo(v);
+    if (logoFile) {
+      try {
+        await loadLogo(logoFile, v);
+      } catch {
+        setLogoError("Could not read that image. Try another file.");
+      }
+    }
+  };
+
   const onLogoFile = async (file: File | undefined) => {
     if (fileRef.current) fileRef.current.value = "";
     if (!file) return;
@@ -85,8 +111,8 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
       return;
     }
     try {
-      const prepared = await prepareLogo(file);
-      setLogo((prev) => ({ ...prepared, scale: prev?.scale ?? LOGO_SCALE.default, backing: prev?.backing ?? true }));
+      await loadLogo(file, trimLogo);
+      setLogoFile(file);
       // A logo hides part of the code, so give it the most error correction.
       if (style.ecLevel !== "H") {
         update({ ecLevel: "H" });
@@ -101,6 +127,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
 
   const removeLogo = () => {
     setLogo(null);
+    setLogoFile(null);
     setLogoNote(null);
     setLogoError(null);
   };
@@ -108,7 +135,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
   const logoRisk =
     logo && style.ecLevel !== "H"
       ? "With a logo, keep error correction on High (30%). Lower levels may not scan."
-      : logo && logo.scale > 0.25
+      : logo && logo.scale > 0.28
         ? "A large logo hides more of the code. Test-scan it before printing."
         : null;
   const colorWarning = qrColorWarning(style.foreground, style.background);
@@ -194,7 +221,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
           </div>
         </div>
         {logo && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
+          <div className="grid grid-cols-1 gap-3">
             <Field label={`Logo size: ${Math.round(logo.scale * 100)}%`} htmlFor={`${fileBase}-logo-size`}>
               <input
                 id={`${fileBase}-logo-size`}
@@ -213,6 +240,15 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
               checked={logo.backing}
               onChange={(v) => setLogo({ ...logo, backing: v })}
             />
+            <Toggle
+              id={`${fileBase}-logo-trim`}
+              label={`Trim empty border${trimLogo && logoTrimmed ? " (trimmed)" : ""}`}
+              checked={trimLogo}
+              onChange={onTrimChange}
+            />
+            <p className="text-[11px] text-slate-500 dark:text-[#AAB4D0]/80">
+              For the biggest logo, use a square image with little empty space around it. Turning off the background lets the logo cover more of the code.
+            </p>
           </div>
         )}
         <InlineError message={logoError} />
