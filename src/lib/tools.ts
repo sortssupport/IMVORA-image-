@@ -294,7 +294,7 @@ export const TOOLS: ImageTool[] = [
     slug: "lorem-ipsum-generator",
     name: "Lorem Ipsum Generator",
     description:
-      "Generate placeholder paragraphs, sentences or words as text or HTML.",
+      "Placeholder text by paragraphs, words, exact characters or list items, as text or HTML.",
     category: "QR Code & Generators",
     icon: "Type",
     accent: "from-teal-500 to-cyan-600",

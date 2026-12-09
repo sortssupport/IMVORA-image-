@@ -392,18 +392,18 @@ export const GENERATOR_SEO_CONTENT: Record<GeneratorSlug, ToolSeoContent> = {
   "lorem-ipsum-generator": {
     seoTitle: "Lorem Ipsum Generator – Placeholder Text & HTML",
     seoDescription:
-      "Generate lorem ipsum placeholder text by paragraphs, sentences or words, as plain text or HTML paragraphs. Copy or download instantly. Free.",
+      "Generate lorem ipsum by paragraphs, sentences, words, exact character count or list items, as text or HTML. Presets for headings, tweets and meta tags.",
     intro: [
-      "Lorem ipsum is the standard placeholder text used by designers and developers to fill layouts before real content is ready. The IMVORA generator creates as many paragraphs, sentences or words as you need.",
-      "Start with the classic \"Lorem ipsum dolor sit amet\" or use random text, and switch to HTML output to get paragraphs already wrapped in <p> tags for websites and templates.",
+      "Lorem ipsum is the standard placeholder text used by designers and developers to fill layouts before real content is ready. The IMVORA generator creates exactly what your layout needs: paragraphs, sentences, words, list items, or text of an exact character length. One-click presets cover common cases such as a heading, a button label, a 155-character meta description, a 280-character tweet or a five-paragraph blog post.",
+      "Start with the classic \"Lorem ipsum dolor sit amet\" or use random text, and switch to HTML output to get paragraphs wrapped in <p> tags, or list items in <ul> and <li> tags, for websites and templates.",
     ],
     howToSteps: [
-      "Choose paragraphs, sentences or words, and how many.",
+      "Tap a preset, or choose paragraphs, sentences, words, characters or list items and how many.",
       "Choose whether to start with \"Lorem ipsum dolor sit amet\".",
-      "Turn on HTML output if you need <p> tags.",
+      "Turn on HTML output if you need <p> or <ul>/<li> tags. The text updates as you change any option.",
       "Copy the text or download it as a TXT or HTML file.",
     ],
-    supportedFormats: "Up to 50 paragraphs, 200 sentences or 5,000 words. Plain text or HTML.",
+    supportedFormats: "Up to 50 paragraphs, 200 sentences, 5,000 words, 200 list items or 20,000 characters (exact length, whole words only). Plain text or HTML.",
     limitations:
       "The text is pseudo-Latin filler with no meaning. Replace it with real content before publishing.",
     useCases: [

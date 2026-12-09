@@ -1,4 +1,4 @@
-/** Lorem ipsum generator: paragraphs, sentences or words, as text or HTML. */
+/** Lorem ipsum generator: paragraphs, sentences, words, exact characters or list items, as text or HTML. */
 
 import { randomBelow, type RandomSource } from "./random";
 
@@ -14,7 +14,7 @@ const WORDS = (
   "vestibulum mattis ullamcorper eros donec ultrices augue mauris viverra accumsan"
 ).split(" ");
 
-export type LoremUnit = "paragraphs" | "sentences" | "words";
+export type LoremUnit = "paragraphs" | "sentences" | "words" | "characters" | "list";
 
 export interface LoremOptions {
   unit: LoremUnit;
@@ -27,6 +27,8 @@ export const LOREM_LIMITS: Record<LoremUnit, number> = {
   paragraphs: 50,
   sentences: 200,
   words: 5000,
+  characters: 20000,
+  list: 200,
 };
 
 const defaultSource: RandomSource = (b) => crypto.getRandomValues(b);
@@ -69,6 +71,20 @@ export function generateLorem(opts: LoremOptions, source: RandomSource = default
     return opts.html ? `<p>${text}</p>` : text;
   }
 
+  if (opts.unit === "characters") {
+    const text = exactCharacters(count, opts.startWithLorem, source);
+    return opts.html ? `<p>${text}</p>` : text;
+  }
+
+  if (opts.unit === "list") {
+    const items = Array.from({ length: count }, (_, i) =>
+      opts.startWithLorem && i === 0 ? "Lorem ipsum dolor sit amet" : capitalize(words(between(3, 8, source), source).join(" ")),
+    );
+    return opts.html
+      ? `<ul>\n${items.map((t) => `  <li>${t}</li>`).join("\n")}\n</ul>`
+      : items.map((t) => `- ${t}`).join("\n");
+  }
+
   if (opts.unit === "sentences") {
     const text = sentences(count, source, opts.startWithLorem).join(" ");
     return opts.html ? `<p>${text}</p>` : text;
@@ -78,4 +94,42 @@ export function generateLorem(opts: LoremOptions, source: RandomSource = default
     sentences(between(4, 7, source), source, opts.startWithLorem && i === 0).join(" "),
   );
   return opts.html ? paragraphs.map((p) => `<p>${p}</p>`).join("\n") : paragraphs.join("\n\n");
+}
+
+/**
+ * Text of exactly `n` characters, made only of whole words and ending in ".".
+ * Whole sentences are used while they fit; the rest is filled word by word,
+ * always leaving a gap a real word can close (the dictionary has every length 2–13).
+ */
+function exactCharacters(n: number, startWithLorem: boolean, source: RandomSource): string {
+  if (n === 1) return ".";
+  if (n === 2) return "A.";
+  const body = n - 1; // room before the final "."
+  let text = "";
+  let first = true;
+  // 1. Whole sentences, as long as at least 4 characters stay free for the closing words.
+  for (;;) {
+    const next = first && startWithLorem ? `${LOREM_OPENING}.` : sentence(source);
+    const add = (text ? 1 : 0) + next.length;
+    if (text.length + add > body - 4) break;
+    text += (text ? " " : "") + next;
+    first = false;
+  }
+  // 2. Closing words; the first one starts a new sentence, so it is capitalised.
+  //    If the opening sentence did not fit, its words are used first, in order, while they fit.
+  const opening = first && startWithLorem ? LOREM_OPENING.replace(",", "").toLowerCase().split(" ") : [];
+  let startOfSentence = true;
+  while (text.length < body) {
+    const sep = text ? 1 : 0;
+    const left = body - text.length;
+    const ok = (w: string) => {
+      const r = left - sep - w.length;
+      return r === 0 || r >= 3;
+    };
+    const fits = WORDS.filter(ok);
+    const w = opening.length && ok(opening[0]) ? (opening.shift() as string) : ((opening.length = 0), fits[randomBelow(fits.length, source)]);
+    text += (sep ? " " : "") + (startOfSentence ? capitalize(w) : w);
+    startOfSentence = false;
+  }
+  return `${text}.`;
 }
