@@ -5,6 +5,7 @@ const POPULAR_LINKS = [
   { href: "/image-compressor", label: "Image Compressor" },
   { href: "/compress-image-to-20kb", label: "Compress Image to 20KB" },
   { href: "/compress-image-to-50kb", label: "Compress Image to 50KB" },
+  { href: "/compress-image-to-100kb", label: "Compress Image to 100KB" },
   { href: "/image-resizer", label: "Image Resizer" },
   { href: "/image-cropper", label: "Image Cropper" },
   { href: "/watermark-remover", label: "Watermark Remover" },

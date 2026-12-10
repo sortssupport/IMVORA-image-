@@ -157,14 +157,12 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
         <AdSlot slotKey="COMPRESSOR_AFTER_RESULT" />
       </div>
 
-      {/* Content */}
+      {/* Content: everything below is specific to this target size */}
       <section className="mt-14 space-y-10 border-t border-slate-200 dark:border-zinc-800 pt-10">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-8">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
-                How to compress an image to {page.targetKb}KB
-              </h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">{page.introHeading}</h2>
               <div className="mt-3 space-y-3 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
                 {page.intro.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
@@ -174,16 +172,23 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
 
             <div>
               <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
-                Steps
+                How to compress an image to {page.targetKb}KB
               </h2>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
-                <li>Upload your JPG, PNG, WebP or AVIF image using the dropzone above.</li>
-                <li>
-                  Check that the Target File Size shows{" "}
-                  <strong>Under {page.targetKb} KB</strong> (it is preselected on this page).
-                </li>
-                <li>Press Compress and wait a few seconds while it runs in your browser.</li>
-                <li>Compare Before &amp; After, then download your compressed image.</li>
+                {page.steps.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+                What happens when you press Compress
+              </h2>
+              <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {page.howItWorks.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
               </ol>
             </div>
 
@@ -197,9 +202,58 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
                 ))}
               </ul>
             </div>
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">Limitations to know</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {page.limitations.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-2xl sorts-card p-5 space-y-3">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                What fits in {page.targetKb} KB
+              </h3>
+              <table className="w-full text-left text-xs">
+                <caption className="sr-only">Typical results when compressing to {page.targetKb} KB</caption>
+                <thead>
+                  <tr className="text-slate-500 dark:text-zinc-400">
+                    <th scope="col" className="pb-2 pr-3 font-semibold">Image</th>
+                    <th scope="col" className="pb-2 font-semibold">Typical result</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 dark:divide-zinc-800 text-slate-600 dark:text-[#AAB4D0]">
+                  {page.whatFits.map((row) => (
+                    <tr key={row.item}>
+                      <th scope="row" className="py-2 pr-3 font-medium text-slate-800 dark:text-[#F8FAFC]">
+                        {row.item}
+                      </th>
+                      <td className="py-2">{row.result}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-[#AAB4D0]/80">
+                Measured on real photos saved as JPEG at quality 75–85. Busy, detailed images land at the
+                lower end; plain backgrounds at the upper end. Your result is shown before you download.
+              </p>
+            </div>
+
+            <div className="rounded-2xl sorts-card p-5 space-y-2">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+                Formats &amp; compatibility
+              </h3>
+              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                {page.formats.map((f, i) => (
+                  <li key={i}>{f}</li>
+                ))}
+              </ul>
+            </div>
+
             <div className="rounded-2xl sorts-card p-5 space-y-2">
               <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
                 Common uses for {page.targetKb}KB images
@@ -212,20 +266,16 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
             </div>
 
             <div className="rounded-2xl sorts-card p-5 space-y-2">
-              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
-                Supported formats
-              </h3>
-              <p className="text-xs leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
-                Upload JPG, JPEG, PNG, WebP or AVIF. Download as JPG, WebP, PNG or AVIF. Read the
-                full guide:{" "}
-                <Link
-                  href="/blog/how-to-compress-image-under-50kb"
-                  className="underline font-semibold text-[#7828F5] dark:text-[#12D9F5]"
-                >
-                  How to Compress an Image to Under 50KB
-                </Link>
-                .
-              </p>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">Guides</h3>
+              <ul className="space-y-1.5 text-xs">
+                {page.guides.map((g) => (
+                  <li key={g.href}>
+                    <Link href={g.href} className="underline font-semibold text-[#7828F5] dark:text-[#12D9F5]">
+                      {g.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="rounded-2xl border border-[#12D9F5]/30 bg-[#12D9F5]/5 p-5 space-y-2">
@@ -248,7 +298,7 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
         {/* Visible FAQs (match FAQPage JSON-LD) */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
-            Frequently Asked Questions
+            {page.targetKb}KB compression FAQ
           </h2>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {page.faqs.map((faq, i) => (

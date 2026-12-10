@@ -27,15 +27,22 @@ export const PAGE_ENTRIES: SitemapEntry[] = [
 ].map((path) => ({ url: `${BASE_URL}${path}`, lastmod: SITE_LAST_UPDATED }));
 
 /** Date the size-specific compressor pages (/compress-image-to-*) last changed. */
-export const COMPRESS_PAGES_LAST_UPDATED = "2026-12-07";
+export const COMPRESS_PAGES_LAST_UPDATED = "2026-12-10";
 
 /** Date the QR Code & Generators tool pages last changed. */
 export const GENERATORS_LAST_UPDATED = "2026-12-09";
 
+/** Tool pages whose content changed after their category's date. */
+const TOOL_LAST_UPDATED: Partial<Record<string, string>> = {
+  "image-watermark": "2026-12-10",
+};
+
 export const TOOL_ENTRIES: SitemapEntry[] = [
   ...TOOLS.map((tool) => ({
     url: `${BASE_URL}/${tool.slug}`,
-    lastmod: tool.category === "QR Code & Generators" ? GENERATORS_LAST_UPDATED : SITE_LAST_UPDATED,
+    lastmod:
+      TOOL_LAST_UPDATED[tool.slug] ??
+      (tool.category === "QR Code & Generators" ? GENERATORS_LAST_UPDATED : SITE_LAST_UPDATED),
   })),
   ...COMPRESS_LANDING_PAGES.map((page) => ({
     url: `${BASE_URL}/${page.slug}`,

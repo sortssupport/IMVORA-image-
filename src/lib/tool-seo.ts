@@ -12,6 +12,8 @@ export interface ToolSeoContent {
   faqs: { question: string; answer: string }[];
   /** Optional blog guide linked from the tool page. */
   relatedGuide?: { slug: string; title: string };
+  /** Optional extra sections shown after "How to Use" (how it works, tips, …). */
+  sections?: { heading: string; paragraphs?: string[]; bullets?: string[] }[];
 }
 
 const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoContent> = {
@@ -477,49 +479,87 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "image-watermark": {
-    seoTitle: "Add Watermark to Images Online – Text & Logo Stamp Tool",
+    seoTitle: "Add Watermark to Photos Online Free – Text or Logo, Batch",
     seoDescription:
-      "Add custom text or logo watermarks to your photos online. Adjust opacity, rotation, tile pattern, font size, and position privately in your browser.",
+      "Add a text or logo watermark to one photo or a whole batch. Set opacity, rotation, position or a tiled pattern, then download PNG, JPG, WebP or a ZIP.",
     intro: [
-      "The IMVORA Image Watermark tool helps photographers, designers, and businesses protect their visual work with custom text or PNG logo stamps. Control font size, color, opacity, rotation angle, margin, corner placement, or full diagonal tiling with live preview.",
-      "All compositing runs locally on HTML5 Canvas so unwatermarked originals never leave your device.",
+      "A watermark tells people who made an image and makes it harder to reuse without permission. Photographers put one on client proofs, sellers stamp their shop name on product photos, and businesses mark documents as DRAFT or CONFIDENTIAL before sharing them.",
+      "The IMVORA Image Watermark tool lets you add either a line of text or your own logo. You choose the font, size, weight and colour for text, or the size of a logo image, then set opacity, rotation and position: any corner, an edge, the centre, an exact X/Y point, or a repeating pattern across the whole picture that is much harder to crop out. The preview updates as you change each setting.",
+      "You can load several photos at once and the same watermark is applied to all of them, then download them one by one or together as a ZIP. Everything is drawn on an HTML canvas inside your browser, so your unwatermarked originals are never uploaded, which matters when the whole point is protecting them.",
     ],
     howToSteps: [
-      "Upload the photo you want to protect.",
-      "Choose Text Watermark or Logo Watermark (transparent PNG works best for logos).",
-      "Customize opacity, rotation, size, and position (corner, center, or tiled grid).",
-      "Download the watermarked image in PNG, JPG, or WebP.",
+      "Upload one photo, or several to watermark them in one go.",
+      "Choose Text or Logo. For text, type your name or © notice and pick the font, size, weight and colour. For a logo, upload a transparent PNG and set its size.",
+      "Set the opacity and rotation, then pick a position, or turn on the repeating pattern to cover the whole image.",
+      "Check the live preview, and click through your photos to see the watermark on each one.",
+      "Choose PNG, JPG or WebP and the quality, then download a single image or all of them as a ZIP.",
+    ],
+    sections: [
+      {
+        heading: "How the watermark is applied",
+        bullets: [
+          "Your photo is drawn onto a canvas at its full original resolution, so the output is not downscaled.",
+          "The text or logo is drawn on top with the opacity and rotation you chose. A logo is sized as a percentage of the photo width, so it looks the same on every photo in a batch; text is sized in pixels, so check the preview of each photo if their resolutions differ a lot.",
+          "With the repeating pattern on, the mark is tiled diagonally across the whole image instead of in one spot.",
+          "The result is encoded as a new PNG, JPG or WebP file. Your original file is not changed.",
+        ],
+      },
+      {
+        heading: "Tips for an effective watermark",
+        bullets: [
+          "Use 25–50% opacity: visible enough to credit you, light enough not to spoil the photo.",
+          "A corner mark is easy to crop away. To protect proofs, put it over the subject or use the repeating pattern.",
+          "White text with a lower opacity reads well on most photos; use dark text on bright, light backgrounds.",
+          "For logos, use a PNG with a transparent background so only the logo shows, not a white box.",
+          "Export as JPG for photos you will post online, and PNG when you need the sharpest edges on text.",
+        ],
+      },
     ],
     supportedFormats:
-      "Inputs: JPG, PNG, WebP (plus PNG/SVG/WebP logo overlays). Outputs: PNG, JPG, WebP.",
+      "Photos: JPG, PNG and WebP. Logos: transparent PNG works best (JPG, WebP and SVG also load). Output: PNG, JPG or WebP with adjustable quality, single files or a ZIP.",
     limitations:
-      "Watermarking permanently bakes the overlay into the exported copy; your original file on disk remains untouched.",
+      "A watermark discourages reuse but cannot make copying impossible; a determined person can still edit an image. Keep your unwatermarked originals safe. The watermark is baked into the exported copy and cannot be removed from it later.",
     useCases: [
-      "Adding copyright marks to portfolio photography and client proofs.",
-      "Branding product photos for marketplaces and social media.",
-      "Stamping 'CONFIDENTIAL' or 'DRAFT' across document scans.",
-      "Adding a subtle corner logo to tutorials and screenshots.",
+      "Copyright marks on portfolio photography and client proofs",
+      "Shop name or logo on product photos for marketplaces and social media",
+      "DRAFT, SAMPLE or CONFIDENTIAL stamps across document scans",
+      "A subtle corner logo on tutorials, screenshots and infographics",
     ],
     faqs: [
       {
+        question: "How do I add a watermark to a photo for free?",
+        answer:
+          "Upload the photo, type your text or upload a logo, adjust opacity and position, and download. There is no sign-up, no IMVORA mark added, and no limit on how many photos you watermark.",
+      },
+      {
         question: "Can I add a transparent logo instead of text?",
         answer:
-          "Yes. Switch to Logo mode and upload a transparent PNG logo to stamp it anywhere on your photo.",
+          "Yes. Switch to Logo mode and upload a PNG with a transparent background. You can set its size, opacity, rotation and position just like text.",
+      },
+      {
+        question: "Can I watermark many photos at once?",
+        answer:
+          "Yes. Add several photos and the same watermark is applied to each one. Download them individually or all together as a ZIP file.",
       },
       {
         question: "What opacity is best for a watermark?",
         answer:
-          "Between 25% and 50% opacity keeps your brand visible without ruining the underlying photo.",
+          "Between 25% and 50% keeps your mark visible without spoiling the photo. For client proofs you want protected, go higher or use the repeating pattern.",
       },
       {
-        question: "Can I tile a watermark diagonally across the whole image?",
+        question: "Can I cover the whole image with a repeating watermark?",
         answer:
-          "Yes. Enable the tiled/pattern mode and adjust rotation and spacing.",
+          "Yes. Turn on the repeating pattern and the text or logo is tiled across the entire image at the rotation you set, which is much harder to crop out than a corner mark.",
       },
       {
-        question: "Are my unwatermarked originals uploaded?",
+        question: "Does adding a watermark reduce image quality?",
         answer:
-          "No. Everything renders locally in your browser.",
+          "No. The photo keeps its original resolution. Choose PNG for lossless output, or JPG/WebP at a high quality setting for a smaller file.",
+      },
+      {
+        question: "Are my original photos uploaded?",
+        answer:
+          "No. The watermark is drawn in your browser and nothing is sent to a server, so your unwatermarked originals stay on your device.",
       },
     ],
     relatedGuide: {

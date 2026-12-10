@@ -177,6 +177,21 @@ async function BlogArticleContent({
         </Link>
       </div>
 
+      {post.relatedLinks && post.relatedLinks.length > 0 && (
+        <nav aria-label="Related tools" className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-medium text-slate-500 dark:text-zinc-400 mr-1">Exact sizes:</span>
+          {post.relatedLinks.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="rounded-lg sorts-btn-secondary border px-3 py-1.5 text-xs font-medium transition-colors"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+
       {/* Article Body */}
       <div className="space-y-8">
         {post.sections.map((sec, idx) => (

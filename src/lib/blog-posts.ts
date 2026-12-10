@@ -16,6 +16,8 @@ export interface BlogPost {
   toolSlug: ToolSlug;
   toolName: string;
   sections: BlogSection[];
+  /** Extra internal links shown under the tool callout, e.g. exact-size compressor pages. */
+  relatedLinks?: { href: string; label: string }[];
 }
 
 export const BLOG_POSTS: BlogPost[] = [
@@ -29,6 +31,12 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-12-07",
     toolSlug: "image-compressor",
     toolName: "Image Compressor",
+    relatedLinks: [
+      { href: "/compress-image-to-20kb", label: "Compress to 20KB" },
+      { href: "/compress-image-to-50kb", label: "Compress to 50KB" },
+      { href: "/compress-image-to-100kb", label: "Compress to 100KB" },
+      { href: "/compress-image-to-200kb", label: "Compress to 200KB" },
+    ],
     sections: [
       {
         heading: "Why Online Portals Require Files Under 50 KB",
@@ -67,6 +75,10 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-12-07",
     toolSlug: "image-compressor",
     toolName: "Image Compressor",
+    relatedLinks: [
+      { href: "/compress-image-to-100kb", label: "Compress to 100KB" },
+      { href: "/compress-image-to-200kb", label: "Compress to 200KB" },
+    ],
     sections: [
       {
         heading: "Why 85% Quality Looks Identical to 100%",
@@ -98,6 +110,11 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedAt: "2026-12-07",
     toolSlug: "image-resizer",
     toolName: "Image Resizer",
+    relatedLinks: [
+      { href: "/compress-image-to-20kb", label: "Compress to 20KB" },
+      { href: "/compress-image-to-50kb", label: "Compress to 50KB" },
+      { href: "/compress-image-to-100kb", label: "Compress to 100KB" },
+    ],
     sections: [
       {
         heading: "Checking Both Pixel Dimensions and File Size",

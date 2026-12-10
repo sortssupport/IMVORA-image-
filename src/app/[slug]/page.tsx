@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -94,17 +93,13 @@ export async function generateMetadata({
   };
 }
 
-function ToolPageSkeleton() {
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8 animate-pulse space-y-6">
-      <div className="h-5 w-36 rounded bg-slate-200 dark:bg-zinc-800" />
-      <div className="h-14 w-80 rounded-2xl bg-slate-200 dark:bg-zinc-800" />
-      <div className="h-72 w-full rounded-2xl bg-slate-100 dark:bg-zinc-900" />
-    </div>
-  );
-}
-
-async function ToolPageContent({
+/**
+ * Every tool and landing page is listed in generateStaticParams, so params are known at
+ * build time and the whole page (H1, copy, FAQs, links) is part of the prerendered HTML.
+ * There is deliberately no <Suspense> around it: a fallback here would make the initial
+ * HTML a loading skeleton with the real content streamed into a hidden block.
+ */
+export default async function RootToolPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -310,6 +305,26 @@ async function ToolPageContent({
                 ))}
               </ol>
             </div>
+
+            {seo.sections?.map((section) => (
+              <div key={section.heading}>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+                  {section.heading}
+                </h2>
+                {section.paragraphs?.map((paragraph, i) => (
+                  <p key={i} className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                    {paragraph}
+                  </p>
+                ))}
+                {section.bullets && (
+                  <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+                    {section.bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
           </div>
 
           <div className="lg:col-span-5 space-y-4">
@@ -431,14 +446,3 @@ async function ToolPageContent({
   );
 }
 
-export default function RootToolPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <Suspense fallback={<ToolPageSkeleton />}>
-      <ToolPageContent params={params} />
-    </Suspense>
-  );
-}
