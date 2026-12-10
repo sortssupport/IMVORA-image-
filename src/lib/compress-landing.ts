@@ -332,7 +332,7 @@ export const COMPRESS_LANDING_PAGES: CompressLandingPage[] = [
     slug: "compress-image-to-200kb",
     targetKb: 200,
     label: "Compress to 200KB",
-    seoTitle: "Compress Image to 200KB Online Free – Almost No Quality Loss",
+    seoTitle: "Compress Image to 200KB Online Free – High Quality",
     seoDescription:
       "Compress large photos to under 200KB with almost no visible quality loss. For email, uploads and websites. JPG, PNG and WebP, all processed in your browser.",
     h1: "Compress Image to 200KB",

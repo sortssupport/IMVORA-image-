@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/context/ThemeContext";
@@ -73,14 +74,14 @@ export const metadata: Metadata = {
     siteName: "IMVORA",
     locale: "en_US",
     type: "website",
-    images: ["/imvora-icon.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: "IMVORA — Free Online Image Tools",
     description:
       "Compress, resize, convert, remove backgrounds, and make passport photos privately in your browser.",
-    images: ["/imvora-icon.png"],
+    images: [OG_IMAGE],
   },
 };
 

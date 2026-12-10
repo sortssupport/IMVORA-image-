@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronRight } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Image Guides & Tutorials — Compression, Formats & Passport Photos",
+  title: "Image Guides & Tutorials – Compression and Formats",
   description:
     "Step-by-step guides to compress images under 50KB, resize photos for online forms, convert JPG/PNG/WebP, remove backgrounds and make passport photos.",
   alternates: {
@@ -15,7 +16,10 @@ export const metadata: Metadata = {
     description:
       "Practical tutorials for image compression, resizing, format conversion, background removal, and passport photos.",
     url: "https://imvora.sortstoolstack.in/blog",
+    siteName: "IMVORA",
+    locale: "en_US",
     type: "website",
+    images: [OG_IMAGE],
   },
 };
 

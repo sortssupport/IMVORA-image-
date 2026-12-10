@@ -1,16 +1,21 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 
+const TITLE = "About Us";
+const DESCRIPTION =
+  "SORTS ToolStack makes technology, knowledge and digital tools easy for everyone. Meet IMVORA and our other free platforms for students, teachers and developers.";
+
 export const metadata: Metadata = {
-  title: "About Us",
-  description:
-    "SORTS ToolStack makes technology, knowledge and digital tools easy for everyone. Meet IMVORA and our other free platforms for students, teachers and developers.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/about",
   },
+  openGraph: openGraphFor("/about", `${TITLE} | IMVORA`, DESCRIPTION),
 };
 
 const PLATFORMS = [

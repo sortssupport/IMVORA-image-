@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
+
+const TITLE = "Terms and Conditions";
+const DESCRIPTION =
+  "Terms for using IMVORA's free online image tools: responsible use, you keep full ownership of your images, and the service is provided as is.";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions",
-  description: "Terms and Conditions for using IMVORA.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/terms",
   },
+  openGraph: openGraphFor("/terms", `${TITLE} | IMVORA`, DESCRIPTION),
 };
 
 export default function TermsPage() {

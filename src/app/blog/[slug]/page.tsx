@@ -1,5 +1,5 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
@@ -30,27 +30,26 @@ export async function generateMetadata({
       title: `${post.title} | IMVORA`,
       description: post.description,
       url: `https://imvora.sortstoolstack.in/blog/${post.slug}`,
+      siteName: "IMVORA",
+      locale: "en_US",
       type: "article",
+      publishedTime: post.publishedAt,
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
+      images: [OG_IMAGE],
       title: `${post.title} | IMVORA`,
       description: post.description,
     },
   };
 }
 
-function ArticleSkeleton() {
-  return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8 animate-pulse space-y-6">
-      <div className="h-4 w-48 rounded bg-slate-200 dark:bg-zinc-800" />
-      <div className="h-10 w-3/4 rounded bg-slate-200 dark:bg-zinc-800" />
-      <div className="h-64 w-full rounded-2xl bg-slate-100 dark:bg-zinc-900" />
-    </div>
-  );
-}
-
-async function BlogArticleContent({
+/**
+ * All posts are in generateStaticParams, so the article is fully prerendered. No <Suspense>
+ * here: a fallback would put a skeleton in the HTML and stream the article into a hidden block.
+ */
+export default async function BlogArticlePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -250,18 +249,6 @@ async function BlogArticleContent({
         </div>
       </section>
     </article>
-  );
-}
-
-export default function BlogArticlePage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  return (
-    <Suspense fallback={<ArticleSkeleton />}>
-      <BlogArticleContent params={params} />
-    </Suspense>
   );
 }
 

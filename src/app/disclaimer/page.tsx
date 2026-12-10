@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import Link from "next/link";
 
+const TITLE = "Disclaimer";
+const DESCRIPTION =
+  "Important disclaimer regarding IMVORA client-side image tools, passport photo guidelines, and third-party advertisements.";
+
 export const metadata: Metadata = {
-  title: "Disclaimer",
-  description:
-    "Important disclaimer regarding IMVORA client-side image tools, passport photo guidelines, and third-party advertisements.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/disclaimer",
   },
+  openGraph: openGraphFor("/disclaimer", `${TITLE} | IMVORA`, DESCRIPTION),
 };
 
 export default function DisclaimerPage() {

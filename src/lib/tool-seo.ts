@@ -70,7 +70,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "image-resizer": {
-    seoTitle: "Online Image Resizer – Resize Photos by Pixels or Percentage",
+    seoTitle: "Image Resizer – Resize Photos by Pixels or Percent",
     seoDescription:
       "Resize images online to exact width and height in pixels or percentage. Lock aspect ratio, batch resize multiple photos, and export JPG, PNG, or WebP privately.",
     intro: [
@@ -122,7 +122,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "image-cropper": {
-    seoTitle: "Online Image Cropper – Free Photo Crop Tool with Aspect Presets",
+    seoTitle: "Crop Image Online Free – Image Cropper with Presets",
     seoDescription:
       "Crop images online with freeform selection or locked aspect ratios (1:1, 4:3, 16:9, passport). Rotate, zoom, and export crisp PNG, JPG, or WebP locally.",
     intro: [
@@ -224,7 +224,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "png-to-jpg": {
-    seoTitle: "PNG to JPG Converter Online – Reduce Size & Fill Background",
+    seoTitle: "PNG to JPG Converter Online – Free, Smaller Files",
     seoDescription:
       "Convert PNG images to lightweight JPG files online. Customize background fill color for transparent PNGs, adjust JPEG quality, and download instantly.",
     intro: [
@@ -275,7 +275,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "webp-converter": {
-    seoTitle: "WebP Converter Online – Convert JPG & PNG to WebP or Back",
+    seoTitle: "WebP Converter – JPG & PNG to WebP and Back, Free",
     seoDescription:
       "Convert JPG, PNG, and AVIF images to modern WebP format—or convert WebP back to JPG or PNG—100% locally in your browser.",
     intro: [
@@ -326,7 +326,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "avif-converter": {
-    seoTitle: "AVIF Converter Online – Convert AVIF to JPG/PNG or Encode AVIF",
+    seoTitle: "AVIF Converter – AVIF to JPG/PNG & JPG to AVIF",
     seoDescription:
       "Convert AVIF images to JPG, PNG, or WebP—or encode photos into next-gen AVIF format—locally in your browser using native codecs and WebAssembly.",
     intro: [
@@ -377,7 +377,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "image-to-base64": {
-    seoTitle: "Image to Base64 Converter Online – Generate Data URIs & CSS",
+    seoTitle: "Image to Base64 Converter – Data URI & CSS Online",
     seoDescription:
       "Convert JPG, PNG, WebP, GIF, and SVG images into clean Base64 strings, Data URIs, HTML <img> tags, or CSS background snippets locally in your browser.",
     intro: [
@@ -479,7 +479,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "image-watermark": {
-    seoTitle: "Add Watermark to Photos Online Free – Text or Logo, Batch",
+    seoTitle: "Add Watermark to Photos Online – Text or Logo, Free",
     seoDescription:
       "Add a text or logo watermark to one photo or a whole batch. Set opacity, rotation, position or a tiled pattern, then download PNG, JPG, WebP or a ZIP.",
     intro: [
@@ -568,7 +568,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "passport-photo-maker": {
-    seoTitle: "Passport Photo Maker Online – India, USA, UK & A4 Print Sheet",
+    seoTitle: "Passport Photo Maker Online – India, USA, UK Sizes",
     seoDescription:
       "Make official-size passport and ID photos online: auto background removal, white or blue backgrounds, presets for India, USA, UK & more, and print sheets.",
     intro: [
@@ -620,7 +620,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "watermark-remover": {
-    seoTitle: "Watermark Remover Online – Clean Date Stamps & Text Marks",
+    seoTitle: "Watermark Remover – Remove Date Stamps & Text Free",
     seoDescription:
       "Remove unwanted date stamps, small logos, blemishes, or text marks from your photos locally in your browser using brush inpainting.",
     intro: [

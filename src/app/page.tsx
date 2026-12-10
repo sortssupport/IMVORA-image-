@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import { DashboardHome } from "@/components/DashboardHome";
 import { TOOLS } from "@/lib/tools";
 
@@ -19,13 +20,13 @@ export const metadata: Metadata = {
     siteName: "IMVORA",
     locale: "en_US",
     type: "website",
-    images: ["/imvora-icon.png"],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ["/imvora-icon.png"],
+    images: [OG_IMAGE],
   },
 };
 

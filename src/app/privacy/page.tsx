@@ -1,14 +1,19 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { ShieldCheck } from "lucide-react";
 import { AdSlot } from "@/components/ads/AdSlot";
 
+const TITLE = "Privacy Policy";
+const DESCRIPTION =
+  "How IMVORA handles your data: images are processed in your browser and never uploaded or stored. Learn about cookies, advertising and your choices.";
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "IMVORA Privacy Policy: 100% browser-side image processing with zero server uploads or permanent storage.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: {
     canonical: "/privacy",
   },
+  openGraph: openGraphFor("/privacy", `${TITLE} | IMVORA`, DESCRIPTION),
 };
 
 export default function PrivacyPage() {

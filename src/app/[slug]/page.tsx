@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ChevronRight, Lock } from "lucide-react";
@@ -55,10 +56,14 @@ export async function generateMetadata({
         title: `${landing.seoTitle} | IMVORA`,
         description: landing.seoDescription,
         url,
+        siteName: "IMVORA",
+        locale: "en_US",
         type: "website",
+        images: [OG_IMAGE],
       },
       twitter: {
         card: "summary_large_image",
+        images: [OG_IMAGE],
         title: `${landing.seoTitle} | IMVORA`,
         description: landing.seoDescription,
       },
@@ -83,10 +88,14 @@ export async function generateMetadata({
       title: `${seo.seoTitle} | IMVORA`,
       description: seo.seoDescription,
       url: `https://imvora.sortstoolstack.in/${tool.slug}`,
+      siteName: "IMVORA",
+      locale: "en_US",
       type: "website",
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
+      images: [OG_IMAGE],
       title: `${seo.seoTitle} | IMVORA`,
       description: seo.seoDescription,
     },

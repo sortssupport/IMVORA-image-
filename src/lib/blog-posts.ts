@@ -135,7 +135,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "jpg-vs-png-difference",
     title: "JPG vs PNG: What Is the Difference?",
     description:
-      "Understand when to choose JPG vs PNG based on transparency, file size, compression type, and image content.",
+      "JPG vs PNG explained: how they compress, which supports transparency, and when to use each for photographs, logos and screenshots, with file size in mind.",
     category: "Formats",
     readTime: "4 min read",
     publishedAt: "2026-12-07",
