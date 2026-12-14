@@ -5,13 +5,10 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/sitemap-index.xml", "/sitemap-0.xml"],
       },
     ],
-    sitemap: [
-      "https://imvora.sortstoolstack.in/sitemap-index.xml",
-      "https://imvora.sortstoolstack.in/sitemap.xml",
-    ],
+    sitemap: "https://imvora.sortstoolstack.in/sitemap-index.xml",
   };
 }
 

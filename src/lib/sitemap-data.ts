@@ -17,7 +17,7 @@ export interface SitemapEntry {
 }
 
 export const PAGE_ENTRIES: SitemapEntry[] = [
-  "",
+  "/",
   "/blog",
   "/about",
   "/contact",
@@ -55,12 +55,11 @@ export const POST_ENTRIES: SitemapEntry[] = BLOG_POSTS.map((post) => ({
   lastmod: post.publishedAt,
 }));
 
-/** Child sitemaps listed in /sitemap-index.xml. */
-export const SITEMAP_GROUPS = [
-  { path: "/page-sitemap.xml", entries: PAGE_ENTRIES },
-  { path: "/tool-sitemap.xml", entries: TOOL_ENTRIES },
-  { path: "/post-sitemap.xml", entries: POST_ENTRIES },
-] as const;
+export const SITEMAP_ENTRIES: SitemapEntry[] = [
+  ...PAGE_ENTRIES,
+  ...TOOL_ENTRIES,
+  ...POST_ENTRIES,
+];
 
 function latest(entries: SitemapEntry[]): string {
   return entries.reduce((max, e) => (e.lastmod > max ? e.lastmod : max), "");
@@ -75,7 +74,11 @@ function escapeXml(value: string): string {
 
 function xmlResponse(xml: string): Response {
   return new Response(xml, {
-    headers: { "Content-Type": "application/xml; charset=utf-8" },
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "X-Robots-Tag": "noindex",
+      "Cache-Control": "public, max-age=3600",
+    },
   });
 }
 
@@ -92,11 +95,7 @@ export function urlsetResponse(entries: SitemapEntry[]): Response {
 }
 
 export function sitemapIndexResponse(): Response {
-  const items = SITEMAP_GROUPS.map(
-    (g) =>
-      `  <sitemap>\n    <loc>${BASE_URL}${g.path}</loc>\n    <lastmod>${latest([...g.entries])}</lastmod>\n  </sitemap>`,
-  ).join("\n");
   return xmlResponse(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items}\n</sitemapindex>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>${BASE_URL}/sitemap-0.xml</loc>\n    <lastmod>${latest(SITEMAP_ENTRIES)}</lastmod>\n  </sitemap>\n</sitemapindex>\n`,
   );
 }
