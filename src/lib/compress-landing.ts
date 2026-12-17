@@ -46,7 +46,7 @@ export const COMPRESS_LANDING_PAGES: CompressLandingPage[] = [
     slug: "compress-image-to-20kb",
     targetKb: 20,
     label: "Compress to 20KB",
-    seoTitle: "Compress Image to 20KB Online Free – Photo & Signature",
+    seoTitle: "Compress Image to 20KB Online – Photo & Signature",
     seoDescription:
       "Compress a photo or signature to under 20KB (20,000 bytes) for exam and job forms. Free, runs in your browser, shows the exact final size before download.",
     h1: "Compress Image to 20KB",
@@ -147,7 +147,7 @@ export const COMPRESS_LANDING_PAGES: CompressLandingPage[] = [
     label: "Compress to 50KB",
     seoTitle: "Compress Image to 50KB Online Free – JPG for Forms",
     seoDescription:
-      "Reduce any photo to under 50KB for exam, job and passport forms. Keeps the face sharp, shows the exact size before download, and runs privately in your browser.",
+      "Reduce any photo under 50KB for exam, job, and passport forms. Keeps faces sharp, shows exact size before download, and runs in your browser.",
     h1: "Compress Image to 50KB",
     subheading: "Get photos under 50 KB for application forms and portals, without uploading them anywhere.",
     introHeading: "The most common upload limit on application forms",
@@ -239,7 +239,7 @@ export const COMPRESS_LANDING_PAGES: CompressLandingPage[] = [
     slug: "compress-image-to-100kb",
     targetKb: 100,
     label: "Compress to 100KB",
-    seoTitle: "Compress Image to 100KB Online Free – Keep Photos Sharp",
+    seoTitle: "Compress Image to 100KB Online – Sharp Photos",
     seoDescription:
       "Compress JPG, PNG or WebP images to under 100KB while keeping detail and readable text. For forms, document scans and web images. Free and in-browser.",
     h1: "Compress Image to 100KB",

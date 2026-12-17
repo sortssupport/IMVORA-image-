@@ -391,6 +391,41 @@ export default async function RootToolPage({
           </div>
         </div>
 
+        {/* Quick-Reference Specifications Table */}
+        <div className="rounded-2xl sorts-card p-5 space-y-3">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+            {tool.name} Quick Reference
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-white/10 text-slate-700 dark:text-[#F8FAFC]">
+                  <th className="py-2 pr-4 font-semibold">Specification</th>
+                  <th className="py-2 font-semibold">Details</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200/70 dark:divide-white/10 text-slate-600 dark:text-[#AAB4D0]">
+                <tr>
+                  <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Processing</td>
+                  <td className="py-2">100% client-side in your browser (zero server uploads)</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Supported Formats</td>
+                  <td className="py-2">{seo.supportedFormats}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Primary Use Case</td>
+                  <td className="py-2">{seo.useCases[0] || tool.description}</td>
+                </tr>
+                <tr>
+                  <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Cost &amp; Limits</td>
+                  <td className="py-2">Free, no signup, no watermarks, unlimited local runs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
         {/* Visible FAQs (matches FAQPage JSON-LD) */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">

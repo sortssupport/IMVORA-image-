@@ -7,11 +7,12 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 
 const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/#all-tools", label: "All Tools" },
+  { href: "/image-compressor", label: "Compressor" },
+  { href: "/image-resizer", label: "Resizer" },
+  { href: "/background-remover", label: "BG Remover" },
+  { href: "/qr-code-generator", label: "QR Maker" },
   { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
-  { href: "/privacy", label: "Privacy" },
 ];
 
 export function Header() {

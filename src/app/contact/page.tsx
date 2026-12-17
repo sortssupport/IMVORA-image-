@@ -5,7 +5,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 
 const TITLE = "Contact";
 const DESCRIPTION =
-  "Contact the IMVORA team by email for help with our free image tools, bug reports, feature ideas or feedback. We read every message and reply as soon as we can.";
+  "Contact the IMVORA team for help with our free image tools, bug reports, feature ideas, or feedback. We read every message and reply promptly.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -53,6 +53,18 @@ export default function ContactPage() {
             All processing runs locally in your browser—we never have access to your files.
           </p>
         </div>
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-xs space-y-3">
+        <h2 className="text-base font-semibold text-slate-900 dark:text-zinc-100">
+          What to Include in Your Message
+        </h2>
+        <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+          If you are reporting a bug or unexpected output on any IMVORA tool, please include your browser name and version (for example, Chrome, Edge, Safari, or Firefox), your device type (desktop or mobile), and the image format or target file size you were working with. Because every tool runs 100% client-side in your browser, we cannot see your files unless you choose to describe the issue.
+        </p>
+        <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+          For feature requests—such as new passport photo presets, additional image formats, or batch workflow improvements—let us know how you plan to use the tool. We review all feedback regularly and prioritize updates that help students, job applicants, creators, and developers save time.
+        </p>
       </div>
 
       <AdSlot slotKey="CONTACT_PAGE" />

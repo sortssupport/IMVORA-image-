@@ -217,6 +217,56 @@ export default async function BlogArticlePage({
         ))}
       </div>
 
+      {/* Quick-Reference Table & Best Practices */}
+      <section className="rounded-2xl sorts-card p-6 space-y-4">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-[#F8FAFC]">
+          Quick Format &amp; Workflow Comparison
+        </h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-white/10 text-slate-800 dark:text-[#F8FAFC]">
+                <th className="py-2 pr-4 font-semibold">Format / Target</th>
+                <th className="py-2 pr-4 font-semibold">Best For</th>
+                <th className="py-2 font-semibold">Key Advantage</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200/70 dark:divide-white/10 text-slate-600 dark:text-[#AAB4D0]">
+              <tr>
+                <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">JPG / JPEG</td>
+                <td className="py-2 pr-4">Photos, exam forms, passport uploads</td>
+                <td className="py-2">Smallest file size for photographs; universal portal support</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">PNG</td>
+                <td className="py-2 pr-4">Logos, screenshots, transparent cutouts</td>
+                <td className="py-2">Lossless sharpness with full alpha transparency</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">WebP / AVIF</td>
+                <td className="py-2 pr-4">Websites, blogs, Core Web Vitals</td>
+                <td className="py-2">25–50% smaller than JPG at equivalent visual quality</td>
+              </tr>
+              <tr>
+                <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">20KB–100KB</td>
+                <td className="py-2 pr-4">Government, banking &amp; job portals</td>
+                <td className="py-2">Meets strict upload caps without server-side compression</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="space-y-2 pt-2">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-[#F8FAFC]">
+            Best Practices Before Uploading
+          </h3>
+          <ul className="list-disc space-y-1.5 pl-5 text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-[#AAB4D0]">
+            <li>Always keep a copy of your original high-resolution image before resizing or compressing.</li>
+            <li>Verify the exact file size (in KB) and pixel dimensions required by your target portal or website.</li>
+            <li>Use IMVORA&apos;s browser-local tools so sensitive IDs, signatures, and personal photos never leave your device.</li>
+          </ul>
+        </div>
+      </section>
+
       {/* Related Guides */}
       <section className="border-t border-[var(--border)] pt-8 space-y-4">
         <div className="flex items-center justify-between">

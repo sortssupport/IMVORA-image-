@@ -173,7 +173,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "jpg-to-png": {
-    seoTitle: "JPG to PNG Converter Online – Free, Fast & Lossless",
+    seoTitle: "JPG to PNG Converter – Free, Fast & Lossless",
     seoDescription:
       "Convert JPG and JPEG images to lossless PNG format online in your browser. Batch convert multiple files with zero uploads and instant ZIP download.",
     intro: [
@@ -428,7 +428,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "background-remover": {
-    seoTitle: "Free Background Remover Online – Transparent PNG Maker",
+    seoTitle: "Free Background Remover – Transparent PNG Maker",
     seoDescription:
       "Remove image backgrounds locally in your browser with zero uploads. Clean cutouts with solid color replacement, blur, or transparent PNG export.",
     intro: [
@@ -620,7 +620,7 @@ const IMAGE_TOOL_SEO_CONTENT: Record<Exclude<ToolSlug, GeneratorSlug>, ToolSeoCo
     },
   },
   "watermark-remover": {
-    seoTitle: "Watermark Remover – Remove Date Stamps & Text Free",
+    seoTitle: "Watermark Remover – Clean Date Stamps & Text",
     seoDescription:
       "Remove unwanted date stamps, small logos, blemishes, or text marks from your photos locally in your browser using brush inpainting.",
     intro: [

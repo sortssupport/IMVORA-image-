@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, ChevronRight } from "lucide-react";
 import { BLOG_POSTS } from "@/lib/blog-posts";
 
 export const metadata: Metadata = {
-  title: "Image Guides & Tutorials – Compression and Formats",
+  title: "Image Guides & Tutorials – Compression & Formats",
   description:
     "Step-by-step guides to compress images under 50KB, resize photos for online forms, convert JPG/PNG/WebP, remove backgrounds and make passport photos.",
   alternates: {

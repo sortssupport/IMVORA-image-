@@ -33,7 +33,7 @@ export function ToolCard({ tool }: ToolCardProps) {
           href={`/${tool.slug}`}
           className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl sorts-btn-secondary px-4 py-2 text-xs font-semibold group-hover:border-[#7828F5] group-hover:text-[#7828F5] dark:group-hover:text-[#12D9F5] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#12D9F5]"
         >
-          Open Tool
+          Open {tool.name}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
         </Link>
       </div>

@@ -23,7 +23,7 @@ const LOCAL_FAQ = {
 
 export const GENERATOR_SEO_CONTENT: Record<GeneratorSlug, ToolSeoContent> = {
   "qr-code-generator": {
-    seoTitle: "Free QR Code Generator – PNG & SVG, Custom Colours",
+    seoTitle: "Free QR Code Generator – Custom PNG & SVG",
     seoDescription:
       "Create a QR code for any link or text in seconds. Choose colours and error correction, then download a high-resolution PNG or SVG. Free, no sign-up.",
     intro: [
@@ -150,7 +150,7 @@ export const GENERATOR_SEO_CONTENT: Record<GeneratorSlug, ToolSeoContent> = {
     ],
   },
   "business-qr-generator": {
-    seoTitle: "Business QR Code Generator – Contact Details in One Scan",
+    seoTitle: "Business QR Code Generator – Save Contact Info",
     seoDescription:
       "Put your business name, phone, email, address and website into one QR code that customers can save to their contacts. Free, private, PNG and SVG download.",
     intro: [

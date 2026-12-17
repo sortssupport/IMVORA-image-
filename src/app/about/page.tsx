@@ -7,7 +7,7 @@ import { AdSlot } from "@/components/ads/AdSlot";
 
 const TITLE = "About Us";
 const DESCRIPTION =
-  "SORTS ToolStack makes technology, knowledge and digital tools easy for everyone. Meet IMVORA and our other free platforms for students, teachers and developers.";
+  "SORTS ToolStack builds free, privacy-first web tools. Meet IMVORA and our platforms for students, teachers, creators, and developers.";
 
 export const metadata: Metadata = {
   title: TITLE,
