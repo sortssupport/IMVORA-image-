@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:slug",
+      "destination": "/:slug",
+      "permanent": true
+    }
+  ]
+}
