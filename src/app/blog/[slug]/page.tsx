@@ -213,6 +213,35 @@ export default async function BlogArticlePage({
                 ))}
               </ul>
             )}
+            {sec.table && (
+              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10 p-4">
+                <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-200 dark:border-white/10 text-slate-800 dark:text-[#F8FAFC]">
+                      {sec.table.headers.map((header, hIdx) => (
+                        <th key={hIdx} className="py-2 pr-4 font-semibold">
+                          {header}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200/70 dark:divide-white/10 text-slate-600 dark:text-[#AAB4D0]">
+                    {sec.table.rows.map((row, rIdx) => (
+                      <tr key={rIdx}>
+                        {row.map((cell, cIdx) => (
+                          <td
+                            key={cIdx}
+                            className={`py-2 pr-4 ${cIdx === 0 ? "font-medium text-slate-800 dark:text-slate-200" : ""}`}
+                          >
+                            {cell}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </section>
         ))}
       </div>
