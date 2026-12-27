@@ -246,7 +246,7 @@ export function PngToJpgTool() {
             onChange={(e) => setQuality(Number(e.target.value))}
             className="w-full accent-indigo-600 cursor-pointer"
           />
-          <p className="mt-1.5 text-[11px] text-slate-400 dark:text-zinc-500">
+          <p className="mt-1.5 text-[11px] text-slate-500 dark:text-zinc-400">
             Higher quality preserves more detail; lower quality produces smaller JPG files.
           </p>
         </div>
@@ -452,7 +452,7 @@ export function PngToJpgTool() {
                     <div className="mt-3">
                       <label
                         htmlFor={`rename-jpg-${item.id}`}
-                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1"
+                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1"
                       >
                         <Pencil className="h-3 w-3" />
                         Output Filename

@@ -270,7 +270,7 @@ export function CompressLandingPageView({ page }: { page: CompressLandingPage })
               <ul className="space-y-1.5 text-xs">
                 {page.guides.map((g) => (
                   <li key={g.href}>
-                    <Link href={g.href} className="underline font-semibold text-[#7828F5] dark:text-[#12D9F5]">
+                    <Link href={g.href} className="inline-block py-1 underline font-semibold text-[#7828F5] dark:text-[#12D9F5]">
                       {g.label}
                     </Link>
                   </li>

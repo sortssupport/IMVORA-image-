@@ -451,7 +451,7 @@ export function WebpConverterTool() {
                     <div className="mt-3">
                       <label
                         htmlFor={`rename-webp-${item.id}`}
-                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1"
+                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1"
                       >
                         <Pencil className="h-3 w-3" />
                         Output Filename

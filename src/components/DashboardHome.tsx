@@ -143,7 +143,7 @@ export function DashboardHome() {
                     <p className="mt-1.5 truncate text-[11px] font-medium text-slate-700 dark:text-zinc-300">
                       {item.name}
                     </p>
-                    <p className="text-[10px] text-slate-400 dark:text-zinc-500">
+                    <p className="text-[10px] text-slate-500 dark:text-zinc-400">
                       {formatBytes(item.size)}
                     </p>
                   </div>

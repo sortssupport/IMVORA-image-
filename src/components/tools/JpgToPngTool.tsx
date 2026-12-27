@@ -381,7 +381,7 @@ export function JpgToPngTool() {
                     <div className="mt-3">
                       <label
                         htmlFor={`rename-${item.id}`}
-                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500 mb-1"
+                        className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-1"
                       >
                         <Pencil className="h-3 w-3" />
                         Output Filename
@@ -414,7 +414,7 @@ export function JpgToPngTool() {
                     </div>
 
                     {res && (
-                      <p className="mt-1 text-[11px] text-slate-400 dark:text-zinc-500">
+                      <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
                         Dimensions preserved: {res.width} × {res.height} px
                       </p>
                     )}

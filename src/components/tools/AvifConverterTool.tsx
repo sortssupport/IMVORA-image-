@@ -556,7 +556,7 @@ export function AvifConverterTool() {
                     </div>
 
                     {res && (
-                      <p className="mt-1 text-[11px] text-slate-400 dark:text-zinc-500">
+                      <p className="mt-1 text-[11px] text-slate-500 dark:text-zinc-400">
                         {res.width} × {res.height} px • {res.engine}
                       </p>
                     )}
