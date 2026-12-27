@@ -171,7 +171,7 @@ export function BarcodeGeneratorTool() {
             <div className="flex min-h-[180px] items-center justify-center overflow-x-auto rounded-2xl border border-[var(--border)] bg-white p-3">
               <svg ref={svgRef} role="img" aria-label={ready ? `${info.label} barcode for ${encoded}` : "Barcode preview"} className={ready ? "max-w-full h-auto" : "hidden"} />
               {!ready && (
-                <div className="flex flex-col items-center gap-2 text-center text-slate-400">
+                <div className="flex flex-col items-center gap-2 text-center text-slate-500">
                   <Barcode className="h-12 w-12" aria-hidden="true" />
                   <p className="text-xs">Enter a valid value to see your barcode.</p>
                 </div>

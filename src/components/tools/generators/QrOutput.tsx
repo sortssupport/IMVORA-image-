@@ -166,7 +166,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
               className="h-full w-full"
             />
           ) : (
-            <div className="flex flex-col items-center gap-2 p-6 text-center text-slate-400">
+            <div className="flex flex-col items-center gap-2 p-6 text-center text-slate-500">
               <QrCode className="h-12 w-12" aria-hidden="true" />
               <p className="text-xs">
                 {result && !result.ok ? "Fix the highlighted issue to see your QR code." : "Your QR code will appear here."}
