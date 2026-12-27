@@ -3,103 +3,78 @@
 import dynamic from "next/dynamic";
 import type { ToolSlug } from "@/lib/tools";
 
-function ToolSkeleton() {
-  return (
-    <div className="rounded-2xl border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 animate-pulse space-y-4">
-      <div className="h-6 w-48 rounded-lg bg-slate-200 dark:bg-zinc-800" />
-      <div className="h-44 w-full rounded-xl bg-slate-100 dark:bg-zinc-800/60" />
-    </div>
-  );
-}
-
-const ImageCompressorTool = dynamic(
-  () => import("./ImageCompressorTool").then((m) => m.ImageCompressorTool),
-  { loading: () => <ToolSkeleton /> }
+/*
+ * No `loading` option on purpose. With one, next/dynamic wraps the tool in <Suspense>: the HTML
+ * then shows a short placeholder first and swaps in the much taller tool afterwards, pushing the
+ * content below it down (layout shift). Without it the tool is prerendered in its final place,
+ * and each page still downloads only its own tool's code.
+ */
+const ImageCompressorTool = dynamic(() =>
+  import("./ImageCompressorTool").then((m) => m.ImageCompressorTool)
 );
-const ImageResizerTool = dynamic(
-  () => import("./ImageResizerTool").then((m) => m.ImageResizerTool),
-  { loading: () => <ToolSkeleton /> }
+const ImageResizerTool = dynamic(() =>
+  import("./ImageResizerTool").then((m) => m.ImageResizerTool)
 );
-const ImageCropperTool = dynamic(
-  () => import("./ImageCropperTool").then((m) => m.ImageCropperTool),
-  { loading: () => <ToolSkeleton /> }
+const ImageCropperTool = dynamic(() =>
+  import("./ImageCropperTool").then((m) => m.ImageCropperTool)
 );
-const JpgToPngTool = dynamic(
-  () => import("./JpgToPngTool").then((m) => m.JpgToPngTool),
-  { loading: () => <ToolSkeleton /> }
+const JpgToPngTool = dynamic(() =>
+  import("./JpgToPngTool").then((m) => m.JpgToPngTool)
 );
-const PngToJpgTool = dynamic(
-  () => import("./PngToJpgTool").then((m) => m.PngToJpgTool),
-  { loading: () => <ToolSkeleton /> }
+const PngToJpgTool = dynamic(() =>
+  import("./PngToJpgTool").then((m) => m.PngToJpgTool)
 );
-const WebpConverterTool = dynamic(
-  () => import("./WebpConverterTool").then((m) => m.WebpConverterTool),
-  { loading: () => <ToolSkeleton /> }
+const WebpConverterTool = dynamic(() =>
+  import("./WebpConverterTool").then((m) => m.WebpConverterTool)
 );
-const AvifConverterTool = dynamic(
-  () => import("./AvifConverterTool").then((m) => m.AvifConverterTool),
-  { loading: () => <ToolSkeleton /> }
+const AvifConverterTool = dynamic(() =>
+  import("./AvifConverterTool").then((m) => m.AvifConverterTool)
 );
-const ImageToBase64Tool = dynamic(
-  () => import("./ImageToBase64Tool").then((m) => m.ImageToBase64Tool),
-  { loading: () => <ToolSkeleton /> }
+const ImageToBase64Tool = dynamic(() =>
+  import("./ImageToBase64Tool").then((m) => m.ImageToBase64Tool)
 );
-const BackgroundRemoverTool = dynamic(
-  () => import("./BackgroundRemoverTool").then((m) => m.BackgroundRemoverTool),
-  { loading: () => <ToolSkeleton /> }
+const BackgroundRemoverTool = dynamic(() =>
+  import("./BackgroundRemoverTool").then((m) => m.BackgroundRemoverTool)
 );
-const ImageWatermarkTool = dynamic(
-  () => import("./ImageWatermarkTool").then((m) => m.ImageWatermarkTool),
-  { loading: () => <ToolSkeleton /> }
+const ImageWatermarkTool = dynamic(() =>
+  import("./ImageWatermarkTool").then((m) => m.ImageWatermarkTool)
 );
-const PassportPhotoMakerTool = dynamic(
-  () => import("./PassportPhotoMakerTool").then((m) => m.PassportPhotoMakerTool),
-  { loading: () => <ToolSkeleton /> }
+const PassportPhotoMakerTool = dynamic(() =>
+  import("./PassportPhotoMakerTool").then((m) => m.PassportPhotoMakerTool)
 );
-const WatermarkRemoverTool = dynamic(
-  () => import("./WatermarkRemoverTool").then((m) => m.WatermarkRemoverTool),
-  { loading: () => <ToolSkeleton /> }
+const WatermarkRemoverTool = dynamic(() =>
+  import("./WatermarkRemoverTool").then((m) => m.WatermarkRemoverTool)
 );
 
-const QrCodeGeneratorTool = dynamic(
-  () => import("./generators/QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const QrCodeGeneratorTool = dynamic(() =>
+  import("./generators/QrCodeGeneratorTool").then((m) => m.QrCodeGeneratorTool)
 );
-const WifiQrGeneratorTool = dynamic(
-  () => import("./generators/WifiQrGeneratorTool").then((m) => m.WifiQrGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const WifiQrGeneratorTool = dynamic(() =>
+  import("./generators/WifiQrGeneratorTool").then((m) => m.WifiQrGeneratorTool)
 );
-const WhatsAppQrGeneratorTool = dynamic(
-  () => import("./generators/WhatsAppQrGeneratorTool").then((m) => m.WhatsAppQrGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const WhatsAppQrGeneratorTool = dynamic(() =>
+  import("./generators/WhatsAppQrGeneratorTool").then((m) => m.WhatsAppQrGeneratorTool)
 );
-const BusinessQrGeneratorTool = dynamic(
-  () => import("./generators/BusinessQrGeneratorTool").then((m) => m.BusinessQrGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const BusinessQrGeneratorTool = dynamic(() =>
+  import("./generators/BusinessQrGeneratorTool").then((m) => m.BusinessQrGeneratorTool)
 );
-const VCardQrGeneratorTool = dynamic(
-  () => import("./generators/VCardQrGeneratorTool").then((m) => m.VCardQrGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const VCardQrGeneratorTool = dynamic(() =>
+  import("./generators/VCardQrGeneratorTool").then((m) => m.VCardQrGeneratorTool)
 );
-const BarcodeGeneratorTool = dynamic(
-  () => import("./generators/BarcodeGeneratorTool").then((m) => m.BarcodeGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const BarcodeGeneratorTool = dynamic(() =>
+  import("./generators/BarcodeGeneratorTool").then((m) => m.BarcodeGeneratorTool)
 );
-const PasswordGeneratorTool = dynamic(
-  () => import("./generators/PasswordGeneratorTool").then((m) => m.PasswordGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const PasswordGeneratorTool = dynamic(() =>
+  import("./generators/PasswordGeneratorTool").then((m) => m.PasswordGeneratorTool)
 );
-const RandomNumberGeneratorTool = dynamic(
-  () => import("./generators/RandomNumberGeneratorTool").then((m) => m.RandomNumberGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const RandomNumberGeneratorTool = dynamic(() =>
+  import("./generators/RandomNumberGeneratorTool").then((m) => m.RandomNumberGeneratorTool)
 );
-const RandomNamePickerTool = dynamic(
-  () => import("./generators/RandomNamePickerTool").then((m) => m.RandomNamePickerTool),
-  { loading: () => <ToolSkeleton /> }
+const RandomNamePickerTool = dynamic(() =>
+  import("./generators/RandomNamePickerTool").then((m) => m.RandomNamePickerTool)
 );
-const LoremIpsumGeneratorTool = dynamic(
-  () => import("./generators/LoremIpsumGeneratorTool").then((m) => m.LoremIpsumGeneratorTool),
-  { loading: () => <ToolSkeleton /> }
+const LoremIpsumGeneratorTool = dynamic(() =>
+  import("./generators/LoremIpsumGeneratorTool").then((m) => m.LoremIpsumGeneratorTool)
 );
 
 export function ToolWorkspace({
