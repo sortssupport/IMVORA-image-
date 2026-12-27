@@ -45,6 +45,8 @@ export function PasswordGeneratorTool() {
 
   // Generate on the client only (after mount and whenever options change).
   useEffect(() => {
+    // Random output must be created after mount, or the server HTML would not match the client.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
   }, [generate]);
 

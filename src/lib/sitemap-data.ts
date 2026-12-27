@@ -1,5 +1,5 @@
 import { TOOLS } from "@/lib/tools";
-import { BLOG_POSTS } from "@/lib/blog-posts";
+import { BLOG_POSTS, POSTS_LAST_UPDATED } from "@/lib/blog-posts";
 import { COMPRESS_LANDING_PAGES } from "@/lib/compress-landing";
 
 export const BASE_URL = "https://imvora.sortstoolstack.in";
@@ -16,6 +16,13 @@ export interface SitemapEntry {
   lastmod: string;
 }
 
+/** Site pages whose content changed after SITE_LAST_UPDATED. */
+const PAGE_LAST_UPDATED: Partial<Record<string, string>> = {
+  "/contact": "2026-12-17",
+  "/privacy": "2026-12-27",
+  "/disclaimer": "2026-12-27",
+};
+
 export const PAGE_ENTRIES: SitemapEntry[] = [
   "/",
   "/blog",
@@ -24,7 +31,10 @@ export const PAGE_ENTRIES: SitemapEntry[] = [
   "/privacy",
   "/terms",
   "/disclaimer",
-].map((path) => ({ url: `${BASE_URL}${path}`, lastmod: SITE_LAST_UPDATED }));
+].map((path) => ({
+  url: `${BASE_URL}${path}`,
+  lastmod: PAGE_LAST_UPDATED[path] ?? SITE_LAST_UPDATED,
+}));
 
 /** Date the size-specific compressor pages (/compress-image-to-*) last changed. */
 export const COMPRESS_PAGES_LAST_UPDATED = "2026-12-10";
@@ -35,6 +45,7 @@ export const GENERATORS_LAST_UPDATED = "2026-12-09";
 /** Tool pages whose content changed after their category's date. */
 const TOOL_LAST_UPDATED: Partial<Record<string, string>> = {
   "image-watermark": "2026-12-10",
+  "random-number-generator": "2026-12-27",
 };
 
 export const TOOL_ENTRIES: SitemapEntry[] = [
@@ -52,7 +63,7 @@ export const TOOL_ENTRIES: SitemapEntry[] = [
 
 export const POST_ENTRIES: SitemapEntry[] = BLOG_POSTS.map((post) => ({
   url: `${BASE_URL}/blog/${post.slug}`,
-  lastmod: post.publishedAt,
+  lastmod: POSTS_LAST_UPDATED,
 }));
 
 export const SITEMAP_ENTRIES: SitemapEntry[] = [

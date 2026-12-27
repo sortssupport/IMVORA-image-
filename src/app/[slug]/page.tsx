@@ -168,7 +168,7 @@ export default async function RootToolPage({
         name: `${tool.name} — IMVORA`,
         description: seo.seoDescription,
         url: toolUrl,
-        applicationCategory: "MultimediaApplication",
+        applicationCategory: isImageTool ? "MultimediaApplication" : "UtilitiesApplication",
         operatingSystem: "Any (Web Browser)",
         offers: {
           "@type": "Offer",
@@ -409,17 +409,23 @@ export default async function RootToolPage({
                   <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Processing</td>
                   <td className="py-2">100% client-side in your browser (zero server uploads)</td>
                 </tr>
-                <tr>
-                  <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Supported Formats</td>
-                  <td className="py-2">{seo.supportedFormats}</td>
-                </tr>
+                {isImageTool && (
+                  <tr>
+                    <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Supported Formats</td>
+                    <td className="py-2">{seo.supportedFormats}</td>
+                  </tr>
+                )}
                 <tr>
                   <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Primary Use Case</td>
                   <td className="py-2">{seo.useCases[0] || tool.description}</td>
                 </tr>
                 <tr>
                   <td className="py-2 pr-4 font-medium text-slate-800 dark:text-slate-200">Cost &amp; Limits</td>
-                  <td className="py-2">Free, no signup, no watermarks, unlimited local runs</td>
+                  <td className="py-2">
+                    {isImageTool
+                      ? "Free, no signup, no watermarks, unlimited local runs"
+                      : "Free, no signup, use it as often as you like"}
+                  </td>
                 </tr>
               </tbody>
             </table>

@@ -55,8 +55,7 @@ export default function DisclaimerPage() {
           3. Advertisements &amp; External Links
         </h2>
         <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
-          IMVORA displays third-party advertisements (such as Google AdSense and Adsterra) and
-          sponsored partner links to keep all image tools free. IMVORA does not endorse or control
+          IMVORA uses third-party advertising (Google AdSense) to keep all tools free. IMVORA does not endorse or control
           the content, products, or privacy practices of external websites linked through ads.
         </p>
       </section>

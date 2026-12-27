@@ -237,7 +237,12 @@ export function ColorField({
   onChange: (v: string) => void;
 }) {
   const [text, setText] = useState(value);
-  useEffect(() => setText(value), [value]);
+  const [lastValue, setLastValue] = useState(value);
+  // Follow changes made elsewhere (colour picker, reset) without an extra effect pass.
+  if (value !== lastValue) {
+    setLastValue(value);
+    setText(value);
+  }
   return (
     <Field label={label} htmlFor={id}>
       <div className="flex items-center gap-2">

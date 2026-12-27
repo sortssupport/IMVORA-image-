@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JsBarcode from "jsbarcode";
 import { Barcode, Download, RotateCcw } from "lucide-react";
 import { downloadBlob } from "@/lib/image-processing";
@@ -41,35 +41,43 @@ function jsOptions(format: BarcodeFormat, style: BarcodeStyle, scale = 1) {
   };
 }
 
+/** Encode into a plain object (no drawing) to find out whether JsBarcode accepts the value. */
+function canEncode(value: string, format: BarcodeFormat): boolean {
+  try {
+    let valid = true;
+    JsBarcode({}, value, { format, valid: (v: boolean) => { valid = v; } });
+    return valid;
+  } catch {
+    return false;
+  }
+}
+
 export function BarcodeGeneratorTool() {
   const [format, setFormat] = useState<BarcodeFormat>("CODE128");
   const [value, setValue] = useState(BARCODE_FORMATS[0].example);
   const [style, setStyle] = useState<BarcodeStyle>(DEFAULT_STYLE);
   const [scale, setScale] = useState(2);
-  const [renderError, setRenderError] = useState<string | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
   const info = BARCODE_FORMATS.find((f) => f.id === format)!;
   const check = value.trim() ? checkBarcode(format, value) : null;
   const encoded = check?.ok ? check.value : null;
+  const renderError = useMemo(
+    () => (encoded && !canEncode(encoded, format) ? "This value cannot be encoded in the selected format." : null),
+    [encoded, format],
+  );
 
   useEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    if (!encoded) {
+    if (!encoded || renderError) {
       svg.innerHTML = "";
       svg.removeAttribute("width");
       svg.removeAttribute("height");
       return;
     }
-    try {
-      let valid = true;
-      JsBarcode(svg, encoded, { ...jsOptions(format, style), valid: (v: boolean) => { valid = v; } });
-      setRenderError(valid ? null : "This value cannot be encoded in the selected format.");
-    } catch {
-      setRenderError("This value cannot be encoded in the selected format.");
-    }
-  }, [encoded, format, style]);
+    JsBarcode(svg, encoded, jsOptions(format, style));
+  }, [encoded, renderError, format, style]);
 
   const ready = Boolean(encoded && !renderError);
   const update = (patch: Partial<BarcodeStyle>) => setStyle((s) => ({ ...s, ...patch }));

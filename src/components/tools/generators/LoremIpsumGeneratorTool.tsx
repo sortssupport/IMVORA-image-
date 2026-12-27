@@ -56,6 +56,8 @@ export function LoremIpsumGeneratorTool() {
 
   // Regenerate whenever an option changes, so the output always matches what was asked for.
   useEffect(() => {
+    // Random output must be created after mount, or the server HTML would not match the client.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     generate();
   }, [generate]);
 

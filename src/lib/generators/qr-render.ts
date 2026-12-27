@@ -30,7 +30,6 @@ export const EC_LEVELS: { id: EcLevel; label: string; hint: string }[] = [
  * reliably.
  */
 function qrInput(payload: string): string | QRCodeSegment[] {
-  // eslint-disable-next-line no-control-regex
   if (/^[\x00-\x7F]*$/.test(payload)) return payload;
   return [{ data: new TextEncoder().encode(payload), mode: "byte" } as unknown as QRCodeSegment];
 }

@@ -169,7 +169,11 @@ export function parseNames(text: string, removeDuplicates: boolean): ParsedNames
   const lines = text.split(/\r?\n/);
   const raw = lines.filter((l) => l.trim()).length <= 1 ? text.split(/[,;\t]/) : lines;
   const names = raw.map((n) => n.trim().replace(/\s+/g, " ")).filter(Boolean);
-  if (!removeDuplicates) return { names, duplicatesRemoved: 0 };
+  return removeDuplicates ? dedupeNames(names) : { names, duplicatesRemoved: 0 };
+}
+
+/** Drop repeated names, ignoring letter case. Names are compared whole, so "Smith, Jo" stays one entry. */
+export function dedupeNames(names: string[]): ParsedNames {
   const seen = new Set<string>();
   const unique = names.filter((n) => {
     const key = n.toLocaleLowerCase();

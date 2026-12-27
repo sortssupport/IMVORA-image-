@@ -3,7 +3,7 @@ import { OG_IMAGE } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
-import { BLOG_POSTS, getBlogPostBySlug } from "@/lib/blog-posts";
+import { BLOG_POSTS, POSTS_LAST_UPDATED, getBlogPostBySlug } from "@/lib/blog-posts";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -94,6 +94,7 @@ export default async function BlogArticlePage({
         headline: post.title,
         description: post.description,
         datePublished: post.publishedAt,
+        dateModified: POSTS_LAST_UPDATED,
         mainEntityOfPage: articleUrl,
         author: {
           "@type": "Organization",

@@ -17,6 +17,12 @@ export function RandomNumberGeneratorTool() {
   const [error, setError] = useState<string | null>(null);
 
   const generate = () => {
+    // Number("") is 0, so a blank box would otherwise silently become a range starting at 0.
+    if (![min, max, count].every((v) => v.trim())) {
+      setError("Fill in the minimum, the maximum and how many numbers you need.");
+      setNumbers([]);
+      return;
+    }
     const res = generateNumbers(Number(min), Number(max), Number(count), unique);
     if (!res.ok) {
       setError(res.error);

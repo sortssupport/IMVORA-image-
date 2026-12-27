@@ -24,6 +24,9 @@ export interface BlogPost {
   relatedLinks?: { href: string; label: string }[];
 }
 
+/** Date the guides were last rewritten. Bump it when their content changes. */
+export const POSTS_LAST_UPDATED = "2026-12-21";
+
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "how-to-compress-image-under-50kb",

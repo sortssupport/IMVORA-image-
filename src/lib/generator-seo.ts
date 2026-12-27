@@ -318,14 +318,51 @@ export const GENERATOR_SEO_CONTENT: Record<GeneratorSlug, ToolSeoContent> = {
     seoDescription:
       "Generate random numbers in any range, one or thousands at a time, with or without duplicates. Fair and secure. Copy results or download TXT or CSV.",
     intro: [
-      "Pick random numbers between any minimum and maximum, including negative numbers and very large ranges. Choose whether numbers may repeat, and sort the results if you like.",
-      "IMVORA uses the browser's cryptographically secure random generator with unbiased sampling, so every number in your range has exactly the same chance. You can generate up to 10,000 numbers at once and copy or download them.",
+      "Need a number from 1 to 10, six lottery picks, or 500 random IDs for a test file? Set a minimum and a maximum, say how many numbers you want, and press Generate. Negative numbers and very large ranges work too, and one draw can hold up to 10,000 numbers.",
+      "Two switches change the kind of draw you get. No duplicates works like pulling numbered balls from a bag: once a number is out, it cannot come up again. Turn it off and each number is drawn independently, like rolling a die several times. Sorting only changes the order the results are shown in, not which numbers are picked.",
     ],
     howToSteps: [
       "Enter the minimum and maximum (both included).",
       "Choose how many numbers you need.",
       "Choose No duplicates for unique numbers, or allow repeats like dice rolls.",
       "Press Generate, then copy or download the results as TXT or CSV.",
+    ],
+    sections: [
+      {
+        heading: "Settings for common draws",
+        bullets: [
+          "Dice roll: 1 to 6, with No duplicates off. Set the count to 2 for a pair of dice, or use 1 to 20 for a D20.",
+          "Coin flip: 0 to 1, where 0 is heads and 1 is tails. Turn No duplicates off to flip more than once.",
+          "Lottery-style pick: for a 6-from-49 game use 1 to 49, a count of 6, No duplicates on and sorting on. The odds of matching all six are 1 in 13,983,816 whichever numbers you play.",
+          "Raffle with numbered tickets: 1 to the last ticket sold, No duplicates on, and a count equal to the number of prizes. Leave sorting off so the first number is first prize.",
+          "Random order for a class or team: number everyone from 1 to 30, then draw all 30 with No duplicates on. The result is a shuffled running order; cut it into equal parts to make groups.",
+          "Picking rows from a spreadsheet: use the first and last row numbers, draw as many as you need to check, and sort the results so they are easy to find.",
+        ],
+      },
+      {
+        heading: "With or without duplicates: which should you use?",
+        paragraphs: [
+          "Use No duplicates whenever each number stands for one person, ticket or item, because nobody should win twice. Allow duplicates when every draw is a separate event, such as dice rolls, simulations or test data.",
+          "Repeats are more common than most people expect. If you draw 10 numbers from 1 to 100 with duplicates allowed, there is about a 37% chance that at least two of them match. That is normal random behaviour, not a fault in the generator.",
+        ],
+      },
+      {
+        heading: "How the numbers are picked",
+        paragraphs: [
+          "The numbers come from crypto.getRandomValues, the generator browsers provide for security work, rather than the simpler Math.random. Each raw value then has to be fitted to your range, and that is where careless generators become unfair.",
+          "Say a raw value can be 0 to 255 and you want 0 to 99. Wrapping the leftovers around would make 0 to 55 come up 50% more often than 56 to 99. IMVORA throws away the raw values that would cause this and draws again, a method called rejection sampling, so each number in your range is equally likely.",
+          "For draws without duplicates, ranges of up to 100,000 numbers are shuffled and the first results are taken. For larger ranges, a number that has already come up is discarded and drawn again.",
+        ],
+      },
+      {
+        heading: "Running a draw other people can trust",
+        bullets: [
+          "Announce the range, the number of winners and the duplicates rule before you press Generate.",
+          "Draw once, live or on a screen recording. Generating again until you like the result is no longer a random draw.",
+          "Save the TXT or CSV file straight away. Results are not stored, and there is no seed that would let you recreate the same draw later.",
+          "If your entries are names instead of numbers, use the Random Name Picker linked below, which draws from a pasted list.",
+        ],
+      },
     ],
     supportedFormats: "Whole numbers from about −9 quadrillion to +9 quadrillion. Up to 10,000 results per draw. Export as TXT or CSV.",
     limitations:
@@ -340,6 +377,26 @@ export const GENERATOR_SEO_CONTENT: Record<GeneratorSlug, ToolSeoContent> = {
         question: "Are the numbers truly random?",
         answer:
           "They come from your browser's cryptographically secure generator (crypto.getRandomValues), with rejection sampling so no number is favoured.",
+      },
+      {
+        question: "Can I generate decimal numbers?",
+        answer:
+          "Not directly; the tool draws whole numbers. For two decimal places, multiply your range by 100 and divide the results by 100: 0 to 1000 gives you 0.00 to 10.00.",
+      },
+      {
+        question: "Can I use it to choose lottery numbers?",
+        answer:
+          "Yes, it is a quick way to make a random pick, but it cannot improve your odds. Every combination has the same chance of being drawn.",
+      },
+      {
+        question: "What is in the CSV and TXT downloads?",
+        answer:
+          "The TXT file has one number per line. The CSV file is the same list with a \"number\" heading, so it opens as a single column in Excel or Google Sheets.",
+      },
+      {
+        question: "Are my results saved anywhere?",
+        answer:
+          "No. The numbers are generated on your device and are gone when you refresh or leave the page, so copy or download them first.",
       },
       {
         question: "Are the minimum and maximum included?",

@@ -6,6 +6,7 @@ const POPULAR_LINKS = [
   { href: "/compress-image-to-20kb", label: "Compress Image to 20KB" },
   { href: "/compress-image-to-50kb", label: "Compress Image to 50KB" },
   { href: "/compress-image-to-100kb", label: "Compress Image to 100KB" },
+  { href: "/compress-image-to-200kb", label: "Compress Image to 200KB" },
   { href: "/image-resizer", label: "Image Resizer" },
   { href: "/image-cropper", label: "Image Cropper" },
   { href: "/watermark-remover", label: "Watermark Remover" },
@@ -26,9 +27,13 @@ const GENERATOR_LINKS = [
   { href: "/qr-code-generator", label: "QR Code Generator" },
   { href: "/wifi-qr-generator", label: "Wi-Fi QR Generator" },
   { href: "/whatsapp-qr-generator", label: "WhatsApp QR Generator" },
+  { href: "/business-qr-generator", label: "Business QR Generator" },
+  { href: "/vcard-qr-generator", label: "vCard QR Generator" },
   { href: "/barcode-generator", label: "Barcode Generator" },
   { href: "/password-generator", label: "Password Generator" },
+  { href: "/random-number-generator", label: "Random Number Generator" },
   { href: "/random-name-picker", label: "Random Name Picker" },
+  { href: "/lorem-ipsum-generator", label: "Lorem Ipsum Generator" },
 ];
 
 const COMPANY_LINKS = [

@@ -66,7 +66,6 @@ export function checkBarcode(format: BarcodeFormat, raw: string): BarcodeCheck {
   switch (format) {
     case "CODE128": {
       if (value.length > 80) return { ok: false, error: "Keep Code 128 values to 80 characters or fewer." };
-      // eslint-disable-next-line no-control-regex
       if (!/^[\x00-\x7F]+$/.test(value)) {
         return { ok: false, error: "Code 128 supports standard ASCII characters only (no emoji or accents)." };
       }

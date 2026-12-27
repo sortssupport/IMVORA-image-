@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Plus, RotateCcw, Shuffle, Trophy, X } from "lucide-react";
-import { parseNames, pickWinners, randomBelow } from "@/lib/generators/random";
+import { dedupeNames, parseNames, pickWinners, randomBelow } from "@/lib/generators/random";
 import { CopyButton, Field, InlineError, InlineNote, Panel, PrimaryButton, SecondaryButton, Toggle, inputClass } from "./ui";
 
 const MAX_NAMES = 5000;
@@ -21,7 +21,7 @@ export function RandomNamePickerTool() {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
-  const duplicateCount = useMemo(() => names.length - parseNames(names.join("\n"), true).names.length, [names]);
+  const duplicateCount = useMemo(() => dedupeNames(names).duplicatesRemoved, [names]);
 
   const addNames = (incoming: string[]) => {
     if (!incoming.length) return;
@@ -46,7 +46,7 @@ export function RandomNamePickerTool() {
   };
 
   const removeDuplicates = () => {
-    const { names: unique, duplicatesRemoved } = parseNames(names.join("\n"), true);
+    const { names: unique, duplicatesRemoved } = dedupeNames(names);
     setNames(unique);
     setNote(`${duplicatesRemoved} duplicate ${duplicatesRemoved === 1 ? "name" : "names"} removed.`);
   };

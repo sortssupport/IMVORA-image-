@@ -47,11 +47,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
   const payload = result?.ok ? result.payload : null;
 
   useEffect(() => {
-    if (!payload) {
-      setSvg(null);
-      setRenderError(null);
-      return;
-    }
+    if (!payload) return;
     let cancelled = false;
     const t = setTimeout(async () => {
       try {
@@ -180,7 +176,7 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
         </div>
       </div>
 
-      <InlineError message={result && !result.ok ? result.error : renderError} />
+      <InlineError message={result && !result.ok ? result.error : payload ? renderError : null} />
       {ready && <InlineNote message={colorWarning} />}
 
       <div className="space-y-3 rounded-xl border border-[var(--border)] p-3">
