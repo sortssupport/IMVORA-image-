@@ -85,6 +85,8 @@ export function Dropzone({
       <input
         ref={inputRef}
         type="file"
+        aria-label={title}
+        tabIndex={-1}
         accept={accept}
         multiple={multiple}
         onChange={handleChange}

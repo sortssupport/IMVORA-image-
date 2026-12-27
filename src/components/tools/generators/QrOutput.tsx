@@ -200,6 +200,8 @@ export function QrOutput({ result, fileBase, defaultEcLevel = "M" }: QrOutputPro
               ref={fileRef}
               id={`${fileBase}-logo`}
               type="file"
+              aria-label="Logo image for the centre of the QR code"
+              tabIndex={-1}
               accept={LOGO_TYPES}
               className="sr-only"
               onChange={(e) => onLogoFile(e.target.files?.[0])}
