@@ -18,6 +18,7 @@ export function WaveDotsBackground() {
     ).matches;
 
     let animId = 0;
+    let visible = false;
     let width = 0;
     let height = 0;
 
@@ -35,7 +36,6 @@ export function WaveDotsBackground() {
     };
 
     resize();
-    window.addEventListener("resize", resize);
 
     const spacing = 24;
     const startTime = performance.now();
@@ -88,16 +88,32 @@ export function WaveDotsBackground() {
         }
       }
 
-      if (!prefersReducedMotion) {
-        animId = requestAnimationFrame(draw);
-      }
+      animId = visible && !prefersReducedMotion ? requestAnimationFrame(draw) : 0;
     };
 
-    animId = requestAnimationFrame(draw);
+    // Resizing clears the canvas, so repaint it even when the animation is not running.
+    const onResize = () => {
+      resize();
+      if (!animId) animId = requestAnimationFrame(draw);
+    };
+    window.addEventListener("resize", onResize);
+
+    // Only animate while the hero is on screen; scrolled past, the loop stops completely.
+    const observer = new IntersectionObserver((entries) => {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible && !animId) {
+        animId = requestAnimationFrame(draw);
+      } else if (!visible && animId) {
+        cancelAnimationFrame(animId);
+        animId = 0;
+      }
+    });
+    observer.observe(canvas);
 
     return () => {
       cancelAnimationFrame(animId);
-      window.removeEventListener("resize", resize);
+      observer.disconnect();
+      window.removeEventListener("resize", onResize);
     };
   }, [theme]);
 

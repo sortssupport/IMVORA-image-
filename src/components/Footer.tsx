@@ -54,10 +54,13 @@ export function Footer() {
           <div className="md:col-span-3 space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/sorts-logo.png" alt="IMVORA" className="h-14 w-14 object-contain" />
+              <img src="/sorts-logo.png" alt="IMVORA" width={140} height={128} loading="lazy" className="h-14 w-14 object-contain" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/imvora-wordmark.png"
+                width={288}
+                height={96}
+                loading="lazy"
                 alt="IMVORA"
                 className="h-10 sm:h-11 w-auto object-contain"
               />

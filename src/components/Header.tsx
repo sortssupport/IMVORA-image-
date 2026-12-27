@@ -37,12 +37,16 @@ export function Header() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/sorts-logo.png"
+            width={140}
+            height={128}
             alt="IMVORA logo"
             className="h-14 w-14 sm:h-16 sm:w-16 object-contain transition-transform duration-150 group-hover:scale-105 drop-shadow-[0_0_12px_rgba(18,217,245,0.4)]"
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/imvora-wordmark.png"
+            width={288}
+            height={96}
             alt="IMVORA"
             className="h-10 sm:h-12 w-auto object-contain"
           />
